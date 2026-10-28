@@ -1,0 +1,372 @@
+"""
+dns_test.py
+
+Queries DNS resolvers in this order:
+    1. ISP/system-configured DNS
+    2. Google DNS (8.8.8.8)
+    3. Cloudflare DNS (1.1.1.1)
+
+Classifications: 
+    OK       - ISP DNS returns a usable public IPv4 address.
+    BLOCKED  - ISP DNS fails or returns no usable answer,
+               but public DNS returns a usable public IPv4 address.
+    SPOOFED  - ISP DNS returns a non-public IPv4 address,
+               while public DNS returns a usable public IPv4 address.
+    FAILURE  - No resolver returns a usable public IPv4 address.
+
+The selected IP:
+    - ISP DNS IP when classification is OK.
+    - Public DNS IP when classification is BLOCKED or SPOOFED.
+    - None when classification is FAILURE.
+
+What main.py calls:
+    run(domain, config) -> {"status": "success" | "failure",
+                            "ip":     usable IP | None,
+                            "data":   {...flat, one CSV row's worth...},
+                            "error":  None | {"type": ..., "message": ...}}
+
+    success: classification is OK, BLOCKED or SPOOFED. ip is the usable IP.
+    failure: classification is FAILURE (or the domain was empty). ip is None;
+             error type is one of NXDOMAIN, TIMEOUT, NO_PUBLIC_IP, DNS_FAIL,
+             INVALID_INPUT.
+    data (both cases): domain, classification, ip, resolver, latency_ms, and
+             per resolver (isp / google / cloudflare): *_status, *_ips,
+             *_time_ms.
+
+    config is accepted because main.py passes it to every test, but it is not
+    used yet: resolvers and timeouts come from the constants below.
+
+run_dns_test(domain) does the actual work and returns the detailed dictionary.
+"""
+
+import ipaddress
+import time
+
+import dns.exception
+import dns.resolver
+
+# Configuration
+
+DNS_RESOLVERS = [
+    ("ISP", None),
+    ("Google", "8.8.8.8"),
+    ("Cloudflare", "1.1.1.1"),
+]
+
+DNS_TIMEOUT = 3.0
+DNS_LIFETIME = 5.0
+
+
+# IP validation
+
+def is_usable_public_ip(ip_address):
+    """
+    Return True if the address is a globally routable IPv4 address.
+    """
+
+    try:
+        address = ipaddress.ip_address(ip_address)
+
+        return (
+            isinstance(address, ipaddress.IPv4Address)
+            and address.is_global
+        )
+
+    except ValueError:
+        return False
+
+
+# Query one DNS resolver
+
+def query_dns(domain, resolver_name, nameserver):
+    """
+    Query a resolver for A records.
+
+    nameserver=None means use the system-configured resolver.
+    """
+
+    start_time = time.perf_counter()
+
+    try:
+        # Only the ISP lookup needs the system DNS configuration.
+        resolver = dns.resolver.Resolver(configure=(nameserver is None))
+
+        if nameserver is not None:
+            resolver.nameservers = [nameserver]
+
+        resolver.timeout = DNS_TIMEOUT
+        resolver.lifetime = DNS_LIFETIME
+
+        answers = resolver.resolve(
+            domain,
+            "A",
+            lifetime=DNS_LIFETIME,
+        )
+
+        response_time_ms = (
+            time.perf_counter() - start_time
+        ) * 1000
+
+        addresses = sorted({
+            str(answer) for answer in answers
+        })
+
+        usable_addresses = [
+            address
+            for address in addresses
+            if is_usable_public_ip(address)
+        ]
+
+        return {
+            "resolver": resolver_name,
+            "nameserver": nameserver or "SYSTEM_DEFAULT",
+            "status": "SUCCESS" if addresses else "NO_RECORDS",
+            "ip_addresses": addresses,
+            "usable_public_ips": usable_addresses,
+            "response_time_ms": round(response_time_ms, 2),
+            "error": None,
+        }
+
+    except dns.resolver.NXDOMAIN:
+        status = "NXDOMAIN"
+        error = "Domain does not exist according to this resolver"
+
+    except dns.resolver.NoAnswer:
+        status = "NO_RECORDS"
+        error = "No A records returned"
+
+    except dns.resolver.NoNameservers as exc:
+        # dnspython's own message says how each server failed
+        status = "NO_NAMESERVERS"
+        details = " ".join(str(exc).split())
+        error = f"No nameserver returned a usable response: {details}"
+
+    except dns.exception.Timeout:
+        status = "TIMEOUT"
+        error = "DNS query timed out"
+
+    except Exception as exc:
+        status = "ERROR"
+        error = f"{type(exc).__name__}: {exc}"
+
+    response_time_ms = (
+        time.perf_counter() - start_time
+    ) * 1000
+
+    return {
+        "resolver": resolver_name,
+        "nameserver": nameserver or "SYSTEM_DEFAULT",
+        "status": status,
+        "ip_addresses": [],
+        "usable_public_ips": [],
+        "response_time_ms": round(response_time_ms, 2),
+        "error": error,
+    }
+
+
+# Run the complete DNS test (detailed result)
+
+def run_dns_test(domain):
+    """
+    Query ISP, Google, and Cloudflare DNS in order.
+
+    Returns a dictionary containing the three query results,
+    final classification, selected IP and which resolver it came from.
+    """
+
+    domain = domain.strip().rstrip(".")
+
+    if not domain:
+        return {
+            "domain": domain,
+            "classification": "FAILURE",
+            "selected_ip": None,
+            "selected_resolver": None,
+            "resolver_results": {},
+            "error": "Domain cannot be empty",
+        }
+
+    resolver_results = {}
+
+    # Query all three resolvers, in the specified order.
+    for resolver_name, nameserver in DNS_RESOLVERS:
+        resolver_results[resolver_name] = query_dns(
+            domain,
+            resolver_name,
+            nameserver,
+        )
+
+    isp_result = resolver_results["ISP"]
+    google_result = resolver_results["Google"]
+    cloudflare_result = resolver_results["Cloudflare"]
+
+    # Gather usable public IPv4 addresses from public resolvers.
+    public_dns_addresses = (
+        google_result["usable_public_ips"]
+        + cloudflare_result["usable_public_ips"]
+    )
+
+    # Prefer Google DNS when it returns a usable address;
+    # otherwise, use Cloudflare DNS.
+    public_selected_ip = None
+    public_selected_resolver = None
+
+    if google_result["usable_public_ips"]:
+        public_selected_ip = google_result["usable_public_ips"][0]
+        public_selected_resolver = "Google"
+
+    elif cloudflare_result["usable_public_ips"]:
+        public_selected_ip = cloudflare_result["usable_public_ips"][0]
+        public_selected_resolver = "Cloudflare"
+
+    # Determine the ISP resolver's result.
+    isp_addresses = isp_result["ip_addresses"]
+    isp_usable_addresses = isp_result["usable_public_ips"]
+
+    if isp_usable_addresses:
+        classification = "OK"
+        selected_ip = isp_usable_addresses[0]
+        selected_resolver = "ISP"
+
+    elif public_selected_ip is None:
+        classification = "FAILURE"
+        selected_ip = None
+        selected_resolver = None
+
+    elif isp_addresses:
+        # ISP DNS returned an address, but none was globally routable.
+        classification = "SPOOFED"
+        selected_ip = public_selected_ip
+        selected_resolver = public_selected_resolver
+
+    else:
+        # ISP DNS failed or returned no address, but public DNS worked.
+        classification = "BLOCKED"
+        selected_ip = public_selected_ip
+        selected_resolver = public_selected_resolver
+
+    return {
+        "domain": domain,
+        "classification": classification,
+        "selected_ip": selected_ip,
+        "selected_resolver": selected_resolver,
+        "resolver_results": resolver_results,
+        "public_dns_usable_addresses": sorted(
+            set(public_dns_addresses)
+        ),
+        "error": None,
+    }
+
+
+
+# Public function: the one main.py calls
+
+def failure_error(result):
+    """
+    Pick the error type and message for a FAILURE result,
+    based on what each resolver reported.
+    """
+
+    if result["error"]:
+        return {"type": "INVALID_INPUT", "message": result["error"]}
+
+    resolver_results = result["resolver_results"]
+
+    statuses = {
+        item["status"] for item in resolver_results.values()
+    }
+
+    message = "; ".join(
+        f"{name}: {item['status']}"
+        for name, item in resolver_results.items()
+    )
+
+    if statuses == {"NXDOMAIN"}:
+        error_type = "NXDOMAIN"
+
+    elif statuses == {"TIMEOUT"}:
+        error_type = "TIMEOUT"
+
+    elif resolver_results["ISP"]["ip_addresses"]:
+        # The ISP answered, but only with non-public addresses,
+        # and no public resolver could confirm a real one.
+        error_type = "NO_PUBLIC_IP"
+        message += (
+            "; ISP returned only non-public addresses "
+            f"{resolver_results['ISP']['ip_addresses']}"
+        )
+
+    else:
+        error_type = "DNS_FAIL"
+
+    return {"type": error_type, "message": message}
+
+
+def flatten_resolvers(resolver_results):
+    """
+    Turn the nested per-resolver results into flat key/value pairs.
+    """
+
+    flat = {}
+
+    for name, _ in DNS_RESOLVERS:
+        item = resolver_results.get(name, {})
+        prefix = name.lower()
+
+        flat[f"{prefix}_status"] = item.get("status")
+        flat[f"{prefix}_ips"] = ";".join(item.get("ip_addresses", []))
+        flat[f"{prefix}_time_ms"] = item.get("response_time_ms")
+
+    return flat
+
+
+def run(domain, config):
+    """
+    Run the DNS test and report back as:
+
+        {"status": "success" | "failure",
+         "ip":     usable IP, or None on failure,
+         "data":   flat dict, ready to be written as CSV columns,
+         "error":  None, or {"type": ..., "message": ...}}
+    """
+
+    result = run_dns_test(domain)
+
+    data = {
+        "domain": result["domain"],
+        "classification": result["classification"],
+        "ip": result["selected_ip"],
+        "resolver": result["selected_resolver"],
+        "latency_ms": None,
+    }
+    data.update(flatten_resolvers(result["resolver_results"]))
+
+    if result["classification"] == "FAILURE":
+        return {
+            "status": "failure",
+            "ip": None,
+            "data": data,
+            "error": failure_error(result),
+        }
+
+    selected = result["resolver_results"][result["selected_resolver"]]
+    data["latency_ms"] = selected["response_time_ms"]
+
+    return {
+        "status": "success",
+        "ip": result["selected_ip"],
+        "data": data,
+        "error": None,
+    }
+
+
+# Standalone testing
+
+if __name__ == "__main__":
+    import json
+
+    domain = input("Enter domain: ").strip()
+
+    result = run(domain, {})
+
+    print(json.dumps(result, indent=4))
