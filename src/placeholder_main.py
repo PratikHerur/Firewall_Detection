@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Placeholder main: reads a CSV of domains, hands each one to dns_test2.py,
-then pings the IP it found with icmp_test.py, prints what they report back,
-and writes one row per domain to a results CSV.
+# """Placeholder main: reads a CSV of domains, hands each one to dns_test2.py,
+# then pings the IP it found with icmp_test.py, prints what they report back,
+# and writes one row per domain to a results CSV.
 
-    python placeholder_main.py                        # sample_sites.csv -> results.csv
-    python placeholder_main.py --input mylist.csv     # your own domain list
-    python placeholder_main.py --output out.csv -v    # -v prints the full result
-"""
+    # python placeholder_main.py                        # sample_sites.csv -> results.csv
+    # python placeholder_main.py --input mylist.csv     # your own domain list
+    # python placeholder_main.py --output out.csv -v    # -v prints the full result
+# """
 import argparse
 import csv
 import json
@@ -154,12 +154,13 @@ def main(argv=None):
                 print(json.dumps(https_result, indent=2))
                 
             port_result = port_test.run(domain, result["ip"], config)
-            # if port_result["status"] == "success":
-                # p = port_result["data"]
-                # print(f"{'':<28} port    {p['port_status']} in {p['port_latency_ms']} ms")
-            # else:
-                # e = port_result["error"]
-                # print(f"{'':<28} port    failure: {e['type']}: {e['message']}")
+            p = port_result["data"]
+            if port_result["status"] == "success":
+                results = " ".join(f"{n}:{p[f'port_{n}_result']}" for n in port_test.PORTS)
+                print(f"{'':<28} port     {results} (self-check: {p['port_selfcheck']})")
+            else:
+                e = port_result["error"]
+                print(f"{'':<28} port     failure: {e['type']}: {e['message']}")
             if args.verbose:
                 print(json.dumps(port_result, indent=2))
 
