@@ -1,4 +1,4 @@
-# Firewall Detection
+# Campus Firewall Probe
 
 A command-line tool that tells you **what your current network connection can and can't reach**, and at which layer a connection fails.
 
