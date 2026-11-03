@@ -1,0 +1,22 @@
+Developer / Code Hosting,,
+Website,Link,Network characteristic
+GitHub,https://github.com/,HTTPS; Git; REST/API traffic; large downloads; SSH on port 22
+Stack Overflow,https://stackoverflow.com/,Mostly text/HTTPS; dynamic API requests; relatively low bandwidth
+GitLab,https://gitlab.com/,Git repositories; HTTPS/SSH; APIs; CI/CD traffic
+npm,https://www.npmjs.com/,Package repository; API requests; package downloads
+GeeksforGeeks,https://www.geeksforgeeks.org/,Text/code-heavy pages; ads; dynamic content
+LeetCode,https://leetcode.com/,Interactive coding; API requests; persistent application traffic
+W3Schools,https://www.w3schools.com/,Text/code-heavy educational pages; relatively low bandwidth
+HackerRank,https://www.hackerrank.com/,Interactive coding; API traffic; code execution requests
+Codeforces,https://codeforces.com/,Interactive programming contest traffic; mostly HTTPS
+PyPI,https://pypi.org/,Python package repository; package downloads; APIs
+Docker Hub,https://hub.docker.com/,Container image downloads; APIs; potentially large transfers
+Kaggle,https://www.kaggle.com/,Dataset/model downloads; notebooks; API traffic
+Hugging Face,https://huggingface.co/,Model/dataset downloads; APIs; large file transfers
+Replit,https://replit.com/,Browser-based development; persistent application traffic
+CodePen,https://codepen.io/,Browser-based development; dynamic requests; asset loading
+Bitbucket,https://bitbucket.org/,Git repositories; HTTPS/SSH; APIs
+SourceForge,https://sourceforge.net/,Software repositories; large file downloads
+Maven Central,https://central.sonatype.com/,Java package repository; artifact downloads
+NuGet,https://www.nuget.org/,.NET package repository; package downloads
+MDN Web Docs,https://developer.mozilla.org/,Developer documentation; mostly text/HTTPS; static assets

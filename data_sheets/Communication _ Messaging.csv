@@ -1,0 +1,22 @@
+Communication / Messaging,,
+Website,Link,Network characteristic
+WhatsApp Web,https://web.whatsapp.com/,Real-time messaging; persistent connections; media transfer
+Telegram Web,https://web.telegram.org/,Real-time messaging; persistent connections; file/media transfer
+Discord,https://discord.com/,Real-time messaging; persistent connections; voice/video traffic
+Google Meet,https://meet.google.com/,Real-time audio/video; interactive persistent connections
+Zoom,https://zoom.us/,Video conferencing; real-time media; persistent connections
+Microsoft Teams,https://teams.microsoft.com/,Messaging; audio/video; real-time collaboration
+Slack,https://slack.com/,Real-time messaging; WebSockets/API traffic; file sharing
+Google Chat,https://chat.google.com/,Real-time messaging; persistent connections; file sharing
+Messenger,https://www.messenger.com/,Real-time messaging; media transfer; persistent connections
+Webex,https://www.webex.com/,Video/audio conferencing; real-time media
+Jitsi Meet,https://meet.jit.si/,Browser-based video conferencing; real-time media
+Element,https://element.io/,Matrix-based messaging; persistent connections; media transfer
+Viber,https://www.viber.com/,Messaging and calling; media transfer
+LINE,https://line.me/,Messaging/calling; persistent connections; media transfer
+WeChat,https://www.wechat.com/,Messaging/social communication; media transfer
+Rocket.Chat,https://www.rocket.chat/,Real-time team messaging; WebSockets/API traffic
+Mattermost,https://mattermost.com/,Team messaging; persistent connections; file sharing
+Zulip,https://zulip.com/,Team messaging; real-time/persistent application traffic
+Signal,https://signal.org/,Encrypted messaging service; web browser access is limited compared with WhatsApp/Telegram
+Whereby,https://whereby.com/,Browser-based video meetings; real-time audio/video

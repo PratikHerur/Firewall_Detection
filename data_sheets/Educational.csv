@@ -1,0 +1,18 @@
+Educational,,,
+Website,Link,Network characteristic,Notes
+Coursera,https://www.coursera.org/,Video-lecture MOOC platform; adaptive streaming; JS-heavy app; CDN traffic,
+edX,https://www.edx.org/,Video-lecture MOOC platform; JS-heavy app; third-party video hosting; CDN traffic,
+Khan Academy,https://www.khanacademy.org/,Embedded video lessons plus interactive exercises; JS-heavy; CDN traffic,
+Unacademy,https://unacademy.com/,Live classes and recorded video; adaptive streaming; real-time traffic; CDN traffic,
+Udemy,https://www.udemy.com/,Course video streaming (adaptive); JS-heavy; CDN traffic,
+Skillshare,https://www.skillshare.com/,Video course streaming; JS-heavy; CDN traffic,
+upGrad,https://www.upgrad.com/,Marketing-style pages plus recorded/live class video; many third-party scripts,
+ResearchGate,https://www.researchgate.net/,Paper/PDF-centric; login-gated features; JS-heavy; may serve bot checks to non-browser clients (e.g. curl),
+Academia.edu,https://www.academia.edu/,Paper/PDF-centric; login prompts; heavy tracking scripts,
+IEEE Xplore,https://ieeexplore.ieee.org/,Large PDF downloads; full-text access often tied to institutional IP; JS-heavy search app,
+SSRN,https://www.ssrn.com/,Preprint PDF downloads; mostly server-rendered pages; moderate payload,
+arXiv,https://arxiv.org/,Lightweight static pages; large PDF downloads; almost no JS,
+JSTOR,https://www.jstor.org/,PDF downloads; access tied to institutional IP/login; bot checks may apply,
+Z-Library,(verify current mirror),Shadow-library site; file downloads; domains are frequently seized/rotated; likely blocked on many networks,No stable link: current mirror must be verified before testing. Suggest DNS + TCP test only.
+Internet Archive,https://archive.org/,Large file and media downloads; audio/video streaming; infrastructure not a large commercial CDN,
+Project Gutenberg,https://www.gutenberg.org/,Lightweight static pages; small ebook downloads; no heavy JS,

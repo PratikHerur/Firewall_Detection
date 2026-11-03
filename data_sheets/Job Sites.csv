@@ -1,0 +1,23 @@
+Job Sites,,,
+Website,Link,Network characteristic,Notes
+Unstop,https://unstop.com/,Competitions/jobs portal; JS-heavy; login and profile forms; CDN images,
+Naukri.com,https://www.naukri.com/,Large job portal; JS-heavy; login and resume upload; ad/tracker load,
+Indeed India,https://in.indeed.com/,Job search aggregator; JS-heavy; may serve bot checks to non-browser clients,
+foundit (ex-Monster India),https://www.foundit.in/,Job portal; login and resume upload; JS-heavy,
+Glassdoor India,https://www.glassdoor.co.in/,Reviews/jobs; login wall; likely bot checks for non-browser clients,
+Upwork,https://www.upwork.com/,Freelance marketplace; JS-heavy; real-time messaging; likely bot checks,
+Fiverr,https://www.fiverr.com/,Freelance marketplace; image/video gig previews; JS-heavy; likely bot checks,
+FlexJobs,https://www.flexjobs.com/,Subscription job board; login/paywall; moderate payload,
+Wellfound (ex-AngelList Talent),https://wellfound.com/,Startup jobs; JS-heavy; login-gated,AngelList Talent was rebranded Wellfound; verify domain.
+ZipRecruiter,https://www.ziprecruiter.com/,Job board; JS-heavy; login and resume upload,
+Monster (Global),https://www.monster.com/,Job board; login and resume upload; ad/tracker load,
+SimplyHired,https://www.simplyhired.com/,Job search aggregator; still operating as an Indeed publishing partner; moderate payload,
+NCS (National Career Service),https://www.ncs.gov.in/,Government portal; form-heavy; lighter payload; Indian-hosted,
+Hirist,https://www.hirist.tech/,Tech jobs portal; JS-heavy; login and resume upload,Verify current domain (hirist.tech vs hirist.com).
+Internshala,https://internshala.com/,Internship/jobs portal; form-heavy; login and resume upload; ad/tracker load,
+TimesJobs,https://www.timesjobs.com/,Job portal; ad-heavy; login and resume upload,
+Shine.com,https://www.shine.com/,Job portal; login and resume upload; ad/tracker load,
+Apna,https://apna.co/,Mobile-first jobs app; light website; chat and profile features,
+MyGreenhouse,https://my.greenhouse.io/,Candidate portal for Greenhouse-hosted applications; login-gated; form-heavy,"Verify domain; this is the candidate portal, not the employer site."
+Jobscan,https://www.jobscan.co/,Resume scanner; file upload; JS-heavy; login/paywall features,
+Superset,https://joinsuperset.com/,Campus-placement platform; login-gated; JS-heavy,Verify domain.

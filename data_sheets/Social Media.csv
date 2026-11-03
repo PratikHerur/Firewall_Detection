@@ -1,0 +1,21 @@
+Social Media,,,
+Website,Link,Network characteristic,Notes
+Instagram,https://www.instagram.com/,Image/video heavy; media from separate Meta CDN hostnames; JS-heavy; login-gated,
+WhatsApp,https://www.whatsapp.com/,Marketing site is light; WhatsApp Web (web.whatsapp.com) uses a persistent WebSocket; media via CDN,Test both www.whatsapp.com and web.whatsapp.com.
+Facebook,https://www.facebook.com/,Image/video heavy; media from separate Meta CDN hostnames; JS-heavy; login-gated,
+X (Twitter),https://x.com/,JS-heavy; persistent streaming/polling; media via CDN,twitter.com redirects to x.com; test both hostnames.
+Snapchat,https://www.snapchat.com/,Web presence mostly marketing; app is mobile-first; media via CDN,
+Telegram,https://telegram.org/,Website is light; Telegram Web (web.telegram.org) uses WebSocket over TLS; native app uses its own protocol,Test both telegram.org and web.telegram.org.
+LinkedIn,https://www.linkedin.com/,JS-heavy; login-gated; media via CDN; many tracking domains,
+Reddit,https://www.reddit.com/,JS-heavy; infinite scroll; images/video via separate hostnames; often rate-limits or blocks non-browser clients,
+Quora,https://www.quora.com/,JS-heavy; login wall; ad-heavy,
+Discord,https://discord.com/,WebSocket gateway for messaging; voice/video over UDP on high ports; media via CDN,
+Medium,https://medium.com/,Article pages; metered paywall; images via CDN,
+TikTok,https://www.tiktok.com/,"Video-heavy; banned in India since 2020, so a likely no-access baseline",Useful as a known-blocked control.
+Threads,https://www.threads.com/,Text/image/video feed; Meta CDN hostnames; JS-heavy; login-gated,Older domain threads.net may also redirect; verify.
+Clubhouse,https://www.clubhouse.com/,Live audio rooms; real-time audio transport (likely UDP/WebRTC-style); mobile-first,
+Tumblr,https://www.tumblr.com/,Image/GIF-heavy; JS-heavy; media via CDN,
+Substack,https://substack.com/,Newsletter/article pages; embedded media; CDN images,
+Pinterest,https://www.pinterest.com/,Image-heavy; infinite scroll; JS-heavy; CDN traffic,
+Twitch,https://www.twitch.tv/,Live video via adaptive streaming; chat over WebSocket; CDN traffic,
+BeReal,https://bereal.com/,Mobile-first; minimal web presence; photo uploads,Web presence is minimal; the real test is the app's API traffic.

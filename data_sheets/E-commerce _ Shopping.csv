@@ -1,0 +1,22 @@
+E-commerce / Shopping,,
+Website,Link,Network characteristic
+Amazon India,https://www.amazon.in/,HTTPS; image-heavy pages; APIs; authentication; dynamic content
+Flipkart,https://www.flipkart.com/,HTTPS; image-heavy pages; APIs; authentication
+Meesho,https://www.meesho.com/,Mobile-heavy e-commerce; images; APIs; dynamic content
+Myntra,https://www.myntra.com/,Image-heavy fashion catalog; APIs; dynamic requests
+AJIO,https://www.ajio.com/,Image-heavy catalog; dynamic HTTPS/API traffic
+IndiaMART,https://www.indiamart.com/,Marketplace/search traffic; forms; images; APIs
+Nykaa,https://www.nykaa.com/,Image-heavy catalog; APIs; authentication
+Tata Neu,https://www.tataneu.com/,E-commerce/super-app traffic; APIs; authentication
+Snapdeal,https://www.snapdeal.com/,E-commerce; dynamic pages; images and APIs
+1mg,https://www.1mg.com/,E-commerce/health marketplace; search; images; APIs
+Croma,https://www.croma.com/,Electronics catalog; images; APIs; dynamic content
+Reliance Digital,https://www.reliancedigital.in/,Electronics catalog; image-heavy HTTPS traffic
+ShopClues,https://www.shopclues.com/,Marketplace; product images; dynamic HTTPS requests
+Samsung India,https://www.samsung.com/in/,Product catalog; large images; scripts; APIs
+Apple India,https://www.apple.com/in/,Product catalog; image/video assets; HTTPS
+Decathlon India,https://www.decathlon.in/,Product catalog; images; search/API traffic
+IKEA India,https://www.ikea.com/in/en/,Image-heavy product catalog; dynamic content
+BigBasket,https://www.bigbasket.com/,Online grocery; APIs; images; authentication
+Blinkit,https://blinkit.com/,Quick-commerce; location-aware APIs; dynamic requests
+Zepto,https://www.zepto.com/,Quick-commerce; location-aware APIs; dynamic requests

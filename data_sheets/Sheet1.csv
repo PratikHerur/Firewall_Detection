@@ -1,0 +1,11 @@
+Category,Example Websites,Typical Characteristics
+Social Media,"Instagram, Reddit, X, Facebook, WhatsApp, Telegram, LinkedIn, Quora, Discord, Medium, Snapchat, Youtube, threads, tumblr, twitch, BeReal, Pinterest, Substack, Clubhouse,tiktok","High number of requests, dynamic content, images/videos, WebSockets"
+Video & Streaming,"YouTube, Netflix, Twitch","Very high bandwidth, sustained downloads, adaptive streaming"
+Gaming,"Steam, Epic Games, Riot Games, Roblox,Xbox.com, Poki, IGN, Nintendo, Nexus mods, Playstation.com, EA.com, Minecraft.net, Battle.net, Ubisoft.com, chess.com, hltv.org, board game arena, google games","Downloads, game updates, authentication; gaming itself may use additional non-HTTP traffic"
+Job & Career,"LinkedIn Jobs, Indeed, Glassdoor, Unstop, Naukri.com, Bandana, FoundIt, upWork, Fiverr, FlexJobs, AngelList talent, Superset, HireFT, JobScan, MyGreenhouse, TimesJobs, Internshala, Hirist, NCS(National Career Service), Remark, SimplyHired, Shine.com, Monster Global, Zip recruiter","Mostly HTTPS, forms, authentication, relatively low bandwidth"
+News & Media,"The Hindu, CNN, NDTV, TOI, Indian Express, Hindustan Times, APB Live, India Today, ZEE News, Economic Times, Deccan Herald, BBC, NYT, Bloomberg, The Wire, Firstpost, IGR, PinkVilla, Filmfare, Mint, MoneyControl, Business Standard, cricbuzz, espncricinfo, news18 regional, India Today entertainment","Frequent page requests, images, advertisements, embedded media"
+Educational,"Coursera, edX, Khan Academy, NPTEL, Swayam, Diksha, National Digital Library of India, Unacademy, Udemy, SkillShare, upGrad, ResearchGate, Academic.edu, IEEE Xplore, GoogleScholar","HTTPS, video/content delivery, authentication, potentially large downloads"
+Research & Academic,"Google Scholar, IEEE Xplore, arXiv","Document/PDF downloads, search queries, relatively low interactive traffic"
+E-commerce & Shopping,"Amazon, Flipkart, eBay","HTTPS, many API requests, images, authentication, payment-related pages"
+Cloud & Productivity,"Google Drive, Microsoft 365, Dropbox","File uploads/downloads, synchronization, authentication, sustained traffic"
+Developer & Technical,"GitHub, GitLab, Stack Overflow","Code/text-heavy traffic, Git operations, file downloads, APIs"

@@ -1,0 +1,22 @@
+Video Streaming,,
+Website,Link,Network characteristic
+YouTube,https://www.youtube.com/,Very high-bandwidth video; adaptive streaming; CDN traffic
+JioHotstar,https://www.hotstar.com/in/,High-bandwidth video/live sports; adaptive streaming; CDN traffic
+Netflix,https://www.netflix.com/in/,High sustained bandwidth; adaptive video streaming; CDN traffic
+Amazon Prime Video,https://www.primevideo.com/,High-bandwidth on-demand video; adaptive streaming
+ZEE5,https://www.zee5.com/,Video streaming; adaptive bitrate; CDN delivery
+SonyLIV,https://www.sonyliv.com/,Video/live sports streaming; sustained bandwidth
+Amazon MX Player,https://www.mxplayer.in/,Ad-supported video streaming; CDN traffic
+Dailymotion,https://www.dailymotion.com/,Video hosting/streaming; CDN traffic
+Twitch,https://www.twitch.tv/,Live streaming; persistent connections; high bandwidth
+Spotify,https://www.spotify.com/in-en/,Audio streaming; sustained media delivery; lower bandwidth than video
+Vimeo,https://vimeo.com/,Video hosting/streaming; CDN traffic
+Sun NXT,https://www.sunnxt.com/,Regional-language video streaming; adaptive streaming
+aha,https://www.aha.video/,Regional-language video streaming; adaptive streaming
+Hoichoi,https://www.hoichoi.tv/,Bengali video streaming; sustained media traffic
+Lionsgate Play,https://lionsgateplay.com/,On-demand video streaming; CDN traffic
+Airtel Xstream Play,https://www.airtelxstream.in/,OTT aggregation; video streaming; CDN traffic
+Apple TV+,https://tv.apple.com/in/,On-demand video streaming; adaptive bitrate
+Crunchyroll,https://www.crunchyroll.com/,Anime video streaming; sustained bandwidth
+JioSaavn,https://www.jiosaavn.com/,Audio streaming; persistent media requests
+ManoramaMAX,https://www.manoramamax.com/,Regional-language video streaming; adaptive streaming
