@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Placeholder main: reads a CSV of domains, hands each one to dns_test2.py,
-then pings the IP it found with icmp_test.py, prints what they report back,
-and writes one row per domain to a results CSV.
+# """Placeholder main: reads a CSV of domains, hands each one to dns_test2.py,
+# then pings the IP it found with icmp_test.py, prints what they report back,
+# and writes one row per domain to a results CSV.
 
-    python placeholder_main.py                        # sample_sites.csv -> results.csv
-    python placeholder_main.py --input mylist.csv     # your own domain list
-    python placeholder_main.py --output out.csv -v    # -v prints the full result
-"""
+    # python placeholder_main.py                        # sample_sites.csv -> results.csv
+    # python placeholder_main.py --input mylist.csv     # your own domain list
+    # python placeholder_main.py --output out.csv -v    # -v prints the full result
+# """
 import argparse
 import csv
 import json
@@ -17,6 +17,7 @@ from types import SimpleNamespace
 import dns_test2 as dns_test 
 import icmp_test
 import https_test
+import port_test
 
 
 # Output columns, in order. First the headline DNS result, then the
@@ -43,6 +44,8 @@ COLUMNS = (
     + ["icmp_error_type", "icmp_error_message"]
     + https_test.HTTPS_COLUMNS
     + ["https_error_type", "https_error_message"]
+    + port_test.PORT_COLUMNS
+    + ["port_error_type", "port_error_message"]
 )
 
 
@@ -59,7 +62,7 @@ def read_domains(path):
     return [r[i].strip().lower() for r in rows if len(r) > i and r[i].strip()]
 
 
-def build_row(domain, result, icmp_result, https_result):
+def build_row(domain, result, icmp_result, https_result, port_result):
     """Turn the DNS and ICMP results into one CSV row (a dict keyed by COLUMNS)."""
     d = result["data"]
     e = result["error"] or {}
@@ -90,6 +93,12 @@ def build_row(domain, result, icmp_result, https_result):
     https_error = https_result["error"] or {}
     row["https_error_type"] = https_error.get("type", "")
     row["https_error_message"] = https_error.get("message", "")
+    
+    #PORT_COLUMNS
+    row.update(port_result["data"])
+    port_error = port_result["error"] or {}
+    row["port_error_type"] = port_error.get("type", "")
+    row["port_error_message"] = port_error.get("message", "")
     return row
 
 
@@ -143,8 +152,19 @@ def main(argv=None):
                 print(f"{'':<28} https    failure: {e['type']}: {e['message']}")
             if args.verbose:
                 print(json.dumps(https_result, indent=2))
+                
+            port_result = port_test.run(domain, result["ip"], config)
+            p = port_result["data"]
+            if port_result["status"] == "success":
+                results = " ".join(f"{n}:{p[f'port_{n}_result']}" for n in port_test.PORTS)
+                print(f"{'':<28} port     {results} (self-check: {p['port_selfcheck']})")
+            else:
+                e = port_result["error"]
+                print(f"{'':<28} port     failure: {e['type']}: {e['message']}")
+            if args.verbose:
+                print(json.dumps(port_result, indent=2))
 
-            writer.writerow(build_row(domain, result, icmp_result,https_result))
+            writer.writerow(build_row(domain, result, icmp_result, https_result, port_result))
             out.flush()    # keep what's done so far even if the run is interrupted
 
     print(f"\nResults written to {args.output}")
