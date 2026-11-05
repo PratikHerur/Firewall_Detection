@@ -16,6 +16,7 @@ from types import SimpleNamespace
 
 import dns_test2 as dns_test 
 import icmp_test
+import https_test
 
 
 # Output columns, in order. First the headline DNS result, then the
@@ -40,6 +41,8 @@ COLUMNS = (
     + DNS_DETAIL_COLUMNS
     + icmp_test.ICMP_COLUMNS
     + ["icmp_error_type", "icmp_error_message"]
+    + https_test.HTTPS_COLUMNS
+    + ["https_error_type", "https_error_message"]
 )
 
 
@@ -56,7 +59,7 @@ def read_domains(path):
     return [r[i].strip().lower() for r in rows if len(r) > i and r[i].strip()]
 
 
-def build_row(domain, result, icmp_result):
+def build_row(domain, result, icmp_result, https_result):
     """Turn the DNS and ICMP results into one CSV row (a dict keyed by COLUMNS)."""
     d = result["data"]
     e = result["error"] or {}
@@ -81,6 +84,12 @@ def build_row(domain, result, icmp_result):
     icmp_error = icmp_result["error"] or {}
     row["icmp_error_type"] = icmp_error.get("type", "")
     row["icmp_error_message"] = icmp_error.get("message", "")
+    
+    #HTTPS_COLUMNS
+    row.update(https_result["data"])
+    https_error = https_result["error"] or {}
+    row["https_error_type"] = https_error.get("type", "")
+    row["https_error_message"] = https_error.get("message", "")
     return row
 
 
@@ -124,8 +133,18 @@ def main(argv=None):
                 print(f"{'':<28} icmp     {icmp_result['status']}: {e['type']}: {e['message']}")
             if args.verbose:
                 print(json.dumps(icmp_result, indent=2))
+                
+            https_result = https_test.run(domain, result["ip"], config)
+            if https_result["status"] == "success":
+                h = https_result["data"]
+                print(f"{'':<28} https    {h['https_http_status']} in {h['https_latency_ms']} ms")
+            else:
+                e = https_result["error"]
+                print(f"{'':<28} https    failure: {e['type']}: {e['message']}")
+            if args.verbose:
+                print(json.dumps(https_result, indent=2))
 
-            writer.writerow(build_row(domain, result, icmp_result))
+            writer.writerow(build_row(domain, result, icmp_result,https_result))
             out.flush()    # keep what's done so far even if the run is interrupted
 
     print(f"\nResults written to {args.output}")
