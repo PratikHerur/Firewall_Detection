@@ -20,8 +20,14 @@ Per-port results:
     OPEN_VERIFIED       - the expected protocol answered. The port is really usable.
     OPEN_UNEXPECTED     - connected and data came back, but not the expected protocol.
     OPEN_SILENT         - connected, but the service sent nothing (could not verify).
-    SUSPECT_PROXY       - like OPEN_SILENT, but the self-check says this network
-                          answers for non-existent addresses, so treat as not open.
+    SUSPECT_PROXY       - connected, but treat as not open, because either
+                          (a) the self-check says this network answers for
+                          non-existent addresses and the port was silent, or
+                          (b) the port connected in under half the time the
+                          site's real web server took (see fast_connect_ports):
+                          too fast to have reached the site, so a device in
+                          the middle answered. Flagged ports are also listed
+                          in port_fast_connect.
     RESET_AFTER_CONNECT - connected, then closed or reset before the protocol answered.
     CLOSED              - the host actively refused (RST).
     FILTERED            - no answer at all (timeout), the typical firewall drop.
@@ -91,7 +97,7 @@ def columns_for(ports):
     columns = ["port_selfcheck", "port_target_ip"]
     for port in ports:
         columns += [f"port_{port}_result", f"port_{port}_ms"]
-    columns.append("port_verified_open")
+    columns += ["port_verified_open", "port_fast_connect"]
     return columns
 
 
@@ -139,6 +145,41 @@ def selfcheck(ports, timeout=SELF_CHECK_TIMEOUT):
 
     _selfcheck_cache[key] = outcome
     return outcome
+
+
+# Timing check: did a port connect faster than the site is physically away?
+
+FAST_RATIO = 0.5        # flag a port that connects in under half the reference time
+FAST_MIN_REF_MS = 20.0  # skip the check when the site is very close (CDN edge):
+                        # at a few ms, normal jitter makes the comparison meaningless
+REFERENCE_PORTS = (443, 80)
+
+
+def fast_connect_ports(outcomes):
+    """
+    outcomes: {port: (result, connect_ms)}.
+
+    The reference is the fastest connect among REFERENCE_PORTS that were
+    OPEN_VERIFIED (a real web server answered, so that time is the real round
+    trip to the site). Any other port that connected in under FAST_RATIO of
+    that time, without the expected protocol answering, was almost certainly
+    answered by a device in the middle, not by the site.
+
+    Returns a sorted list of flagged ports.
+    """
+    refs = [ms for p, (res, ms) in outcomes.items()
+            if p in REFERENCE_PORTS and res == "OPEN_VERIFIED" and ms]
+    if not refs:
+        return []
+    ref = min(refs)
+    if ref < FAST_MIN_REF_MS:
+        return []
+    return sorted(
+        p for p, (res, ms) in outcomes.items()
+        if p not in REFERENCE_PORTS and ms is not None
+        and res in ("OPEN_SILENT", "OPEN_UNEXPECTED", "RESET_AFTER_CONNECT")
+        and ms < FAST_RATIO * ref
+    )
 
 
 # Probe one port
@@ -241,10 +282,15 @@ def run(domain, ip, config):
             PORTS,
         ))
 
+    fast = fast_connect_ports(dict(zip(PORTS, outcomes)))
+    data["port_fast_connect"] = ";".join(str(p) for p in fast)
+
     verified = []
     summary = []
     for port, (result, ms) in zip(PORTS, outcomes):
         if check == "tcp_terminating" and result == "OPEN_SILENT":
+            result = "SUSPECT_PROXY"
+        if port in fast:
             result = "SUSPECT_PROXY"
         data[f"port_{port}_result"] = result
         data[f"port_{port}_ms"] = ms

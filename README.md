@@ -1,105 +1,179 @@
 # Campus Firewall Probe
 
-A command-line tool that tells you **what your current network connection can and can't reach**, and at which layer a connection fails.
+A command-line tool that tells you **what your current network connection can and can't reach, and at which stage a connection breaks.** It's built for students: run it where you are (a hostel room, a lab, the library) on the connection you use (WiFi or Ethernet), and it shows where your traffic is being stopped or changed.
 
 ## Why this exists
 
-"The network" is rarely one thing. On the same campus or office network, a site can load in one room and fail in another, work over Ethernet but not Wi-Fi, or work on port 443 and fail on port 22\. From the user's side it just looks like "the site is down", and a browser alone can't tell you why.
+"The network" is rarely one thing. On the same campus, a site can load in one building and fail in another, work over Ethernet but not WiFi, or work on port 443 and fail on port 22. From the user's side it all looks like "the site is down", and a browser can't tell you why.
 
 Common reasons the same network behaves differently from place to place:
 
-- **Different subnets or VLANs.** Wired, Wi-Fi, guest, lab and hostel networks are often separate segments with their own firewall rules.  
-- **Different policies per connection type.** Ethernet ports and Wi-Fi SSIDs can be mapped to different rules, and the same user may be treated differently on each.  
-- **Port-based rules.** Many networks allow web ports (80, 443\) and restrict others such as SSH (22), FTP (21), mail or game ports.  
-- **Different DNS per segment.** Each subnet may be handed a different resolver, and some resolvers filter or rewrite answers.  
-- **Address-based filtering.** A site is served from many IP addresses, and a rule may drop some of them while others work. Browsers retry the next address, but some downloaders and installers don't.  
-- **Inspection of the connection itself.** Some devices look at the hostname in the TLS handshake (SNI) and reset the connection, or inject resets, so the failure appears only after the connection starts.  
-- **Sign-in state.** Captive portals and device authentication can allow traffic only after login.
+- **Different subnets or VLANs.** Wired, WiFi, guest, lab and hostel networks are often separate segments with their own firewall rules.
+- **Different policies per connection type.** Ethernet ports and WiFi SSIDs can be mapped to different rules.
+- **Port-based rules.** Many networks allow web ports (80, 443) and restrict others such as SSH (22), FTP (21), mail or game ports.
+- **Different DNS per segment.** Each subnet may get a different resolver, and some resolvers filter or rewrite answers.
+- **Address-based filtering.** A site is served from many IP addresses, and a rule may drop some of them.
+- **Inspection of the connection itself.** Some devices read the hostname in the TLS handshake (SNI) and block, reset or intercept the connection.
+- **Proxies.** Some devices answer a connection on the real server's behalf, so "connected" doesn't mean you reached the server.
+- **Sign-in state.** Captive portals can allow traffic only after login.
 
-## What the tool does
+## The idea: find the stage of discrepancy
 
-Run one command and it runs **every test in one pass**, then reports for each target whether the connection **succeeded or failed, and at which layer it failed**. You don't need to know in advance whether the problem is DNS, a blocked port or a reset TLS handshake: the full picture comes out of a single run.
+A connection to a website goes through stages in order. Each stage depends on the one before it. The tool runs every stage and records the **first one that fails or behaves unexpectedly**. That stage tells you where the restriction is applied.
 
-The layers it checks:
+| # | Stage | Question | Module | Key column |
+|---|---|---|---|---|
+| 1 | DNS | Does the name resolve, and does the network's resolver agree with public ones? | `dns_test2.py` | `classification` |
+| 2 | Reachability | Do ping replies come back? | `icmp_test.py` | `icmp_success` |
+| 3 | TCP connect | Does the port accept a connection, or is it dropped or refused? | `port_test.py` | `port_<n>_result` |
+| 4 | Path integrity | Did the connection reach the real server, or did a device in the middle answer? | `port_test.py` | `port_selfcheck`, `port_fast_connect` |
+| 5 | TLS | Does the handshake finish with the site's real certificate? | `https_test.py` | `https_classification`, `https_stage_failed` |
+| 6 | HTTP | Does the site answer, or does a block page come back? | `https_test.py` | `https_http_status`, `https_block_keyword` |
 
-- **DNS** (`dns_test2.py`): whether the name resolves using the network's default resolver. If this fails, the name is blocked or rewritten, or the resolver timed out, and nothing after it means much.  
-- **ICMP** (`icmp_test.py`): whether ping and TTL-limited probes get through. Many networks drop ICMP deliberately, so silence alone isn't proof of a block.  
-- **Ports** (`port_test.py`): whether TCP connections to common ports succeed and the service actually answers. A failure means that port is dropped or refused on your connection.  
-- **HTTPS** (`https_test.py`): whether TCP connects, the TLS handshake finishes and an HTTP response comes back. It shows exactly where the connection stops (see below).
-
-### Port result statuses
-
-- `OPEN_VERIFIED`: the port accepted a connection and the service replied as expected.  
-- `OPEN_SILENT`: the port accepted a connection but nothing identifiable replied. Inconclusive.  
-- `CLOSED`: the connection was actively refused. The host is reachable but nothing listens there.  
-- `FILTERED`: no reply or a timeout. Something is silently dropping the traffic.
-
-### Where an HTTPS connection stops
-
-- **No reply to the SYN:** the address or port is being dropped.  
-- **TCP connects, then a reset right after the TLS Client Hello:** filtering on the hostname (SNI) or the handshake.  
-- **Handshake completes, reset mid-transfer:** size or content limits, or an unstable path.  
-- **Full response:** reachable.
+**One run shows where a connection stops. Two runs show what the network changed.** A failure can come from the website itself (it doesn't run SSH, or it blocks scripts as bots). To separate that from a network restriction, run the tool on a second network (for example home, or another building) and compare the two with `compare_results.py`. A result that works on one network and fails on the other is a real discrepancy between them.
 
 ## Requirements
 
-- Python 3.9 or newer.  
-- Raw ICMP or TTL-limited probes may need administrator or root rights. If a test reports a permission error, rerun from an elevated terminal.
+- Python 3.9 or newer
+- `pip install dnspython icmplib`
+- Optional: `pip install cryptography` (lets the HTTPS test describe certificates that fail verification, which helps identify interception)
+- Ping may need an administrator or root terminal. If the ICMP test reports a permission error, rerun from an elevated terminal.
 
 ## Usage
 
 ```sh
 cd src
-python placeholder_main.py
+python placeholder_main.py --location "A Block" --medium WiFi
 ```
 
-That's the whole workflow. It runs all tests against the default targets and writes the results to `src/results.csv`. Each run overwrites the previous file, so give it a name if you want to keep it:
+If you leave out `--location` or `--medium`, it asks for them. It tests every site in `websites.csv` and writes a **new** file each run into a `results` folder (created next to the script), named after where and when you ran it:
 
-```sh
-python placeholder_main.py --output results_lab_ethernet.csv
 ```
-
-Name the file after where you ran it (room, connection type, date), so runs from different spots don't get mixed up.
-
-### Check a specific website
-
-If you only care about one site, give it as the target. All tests still run, just against that site:
-
-```sh
-python placeholder_main.py --target example.com
+src/results/results_ABlock_WiFi_20261117-143000.csv
 ```
-
-Run `python placeholder_main.py --help` for the full list of options.
 
 ### Options
 
-- `--output <file>`: CSV file to write results to. Default: `results.csv`. *(Available)*  
-- `--target <host>`: run the full set of tests against one hostname or IP instead of the default list. *(Planned)*  
-- `--ports <list>`: ports to check, for example `22,80,443`. *(Planned)*
+- `--location <name>`: where you are, e.g. `home`, `"D Block"`, `"Lab CP"`. *(Available)*
+- `--medium <WiFi|Ethernet|Other>`: the connection you're testing. *(Available)*
+- `--input <file>`: a CSV with a `domain` column, or one domain per line. Default: `websites.csv`. *(Available)*
+- `--output <file>`: choose the results file name yourself. *(Available)*
+- `--timeout <seconds>`: connect timeout. Default 5. *(Available)*
+- `-v`: print the full result of every test. *(Available)*
+- `--target <host>`: test one site only. *(Planned)*
+- `--ports <list>`: choose the ports to test. *(Planned; for now, edit `PORTS` in `port_test.py`)*
 
-"Planned" options are the intended interface. Keep this list in sync with `--help` and remove the labels once everything exists.
+### Before you run
+
+- **Turn off any VPN or "1.1.1.1 / WARP" app.** Otherwise you're testing the VPN, not the network.
+- **Set DNS to automatic (DHCP).** If you've set 8.8.8.8 or 1.1.1.1 by hand, the "network's own resolver" in the DNS test is really Google or Cloudflare, and DNS filtering will be invisible.
+- **Use one connection at a time.** For an Ethernet test, turn WiFi off.
+- **Log in to the captive portal first**, if the network has one.
+
+### Compare two runs
+
+```sh
+python compare_results.py results/results_home_WiFi_....csv results/results_ABlock_WiFi_....csv
+```
+
+The first file is the baseline. The script lists every result that differs, per site and per test, labelled `WORSE` (worked on the baseline, fails here), `BETTER` or `CHANGED`, and saves the list as `compare_<baseline>_vs_<other>.csv`.
 
 ## Reading the results
 
-- **Read top to bottom.** A DNS failure explains everything after it. If DNS is fine, look at the port, then the TLS result.  
-- **Test with the network's default resolver.** A custom one such as 8.8.8.8 can time out on networks that only allow their own.  
-- **One failing address isn't a blocked site.** Check whether other addresses for the same hostname work before drawing a conclusion.  
-- **`FILTERED` doesn't say who dropped the packets.** It could be your network, an upstream provider, or the destination's own firewall.  
-- **A reset may be injected.** If the TTL of a reset clearly differs from the TTL of the server's earlier packets, a device in the middle probably sent it. Treat this as a strong hint, not proof.  
-- **Repeat surprising results** at a different time before concluding anything.
+Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `location`, `medium`, `ssid`, `public_ip`. Then read each site left to right, stage by stage. The first stage that isn't normal is the one that matters; later stages usually just follow from it.
 
-## Port tests need a working target
+### DNS (`classification`)
 
-A port result only means something if a service is listening at the target and the target's own firewall allows the port. Otherwise `CLOSED` or `FILTERED` may come from the target, not your network. If you run your own test server:
+- `OK`: the network's resolver returned a real public address.
+- `BLOCKED`: the network's resolver failed, but Google or Cloudflare answered. The name is filtered at DNS.
+- `SPOOFED`: the network's resolver returned a private or fake address (often a block page). The name is rewritten at DNS.
+- `FAILURE`: no resolver could resolve it. Usually the name doesn't exist.
 
-- Give it a public IP. Private addresses such as `192.168.x.x` and `10.x.x.x` aren't reachable from outside their own network.  
-- Open the ports in the provider's firewall (for example an AWS security group) and in the server's OS firewall, and run a listener on each port you test.  
-- Use key-based SSH only, expose only the ports you test, and keep nothing private on the machine.  
-- If the IP changes after a restart, update the target address.
+### Ports (`port_<n>_result`)
+
+- `OPEN_VERIFIED`: the port accepted a connection and the expected service replied.
+- `OPEN_SILENT`: connected, but nothing identifiable replied. Inconclusive.
+- `OPEN_UNEXPECTED`: connected, but the wrong protocol replied.
+- `SUSPECT_PROXY`: connected, but **a device in the middle probably answered**, not the site. Set when either:
+  - the self-check found that this network answers even for an address that can't exist (`port_selfcheck = tcp_terminating`), or
+  - the port connected in **under half the time** the site's own web server took (port 443 or 80). Nothing can reach the site and come back faster than the site itself, so something nearby answered. These ports are also listed in `port_fast_connect`.
+- `RESET_AFTER_CONNECT`: connected, then cut off before the service answered.
+- `CLOSED`: actively refused. The host is reachable but nothing listens on that port.
+- `FILTERED`: no reply at all. Something is silently dropping the traffic.
+- `UNREACHABLE`: the network reported no route.
+
+### HTTPS (`https_classification`, `https_stage_failed`)
+
+- `OK`: TCP, TLS with a trusted certificate, and HTTP all worked.
+- `HTTP_ERROR`: everything worked but the site answered 4xx/5xx. A 403 is often the site's own bot protection, not the network. Compare with another network before concluding.
+- `INTERCEPTED`: the certificate isn't trusted, often because a firewall presented its own. If the page looks like a block page, the matching word is in `https_block_keyword`.
+- `CERT_ERROR`: the certificate was rejected for another reason (expired, wrong name).
+- `TCP_TIMEOUT`, `TCP_REFUSED`, `TCP_FAIL`: stopped at TCP.
+- `TLS_RESET`: reset during the handshake. This often means filtering on the hostname (SNI).
+- `TLS_TIMEOUT`, `TLS_FAIL`: other handshake failures.
+- `NO_RESPONSE`: TLS worked, but no HTTP data came back.
+
+### Rules of thumb
+
+- **Read stage by stage.** A DNS failure explains everything after it.
+- **One run isn't proof.** Compare with another network, and repeat surprising results at a different time.
+- **A website's port results mostly show the website's own firewall.** `FILTERED` on github.com:8080 just means GitHub doesn't run anything there. It becomes a finding only when the same site and port work on another network.
+- **`FILTERED` doesn't say who dropped the packets.** It could be the network, an upstream provider, or the destination.
+- **The timing check has a blind spot.** When a site's server is very close (under about 20 ms, common with CDNs), the comparison isn't reliable, so the check is skipped.
+
+## Optional: confirming results with your own server
+
+Testing against websites can't always tell "the network blocked this port" from "the website doesn't use it", and a device in the middle can fake a successful connection. The strongest check is to test against a server you control and **compare what your laptop saw with what the server actually received**.
+
+The setup used so far:
+
+- **A small cloud server** (e.g. AWS EC2) with a public IP and the test ports open in its firewall.
+- **`survey_listeners.py`** on the server: answers each test port with a known reply (`SURVEY-OK-<port>`, or a "survey test page" on HTTP ports), so the client can tell your server answered and not a middlebox.
+- **`survey_fingerprint.py`** on the server: logs the first packet (SYN) of every incoming connection, with its TTL, window size and TCP options, to `syn_fingerprints.csv`.
+- **`survey_compare.py`**: joins the client results with the server log and gives a verdict per port:
+  - `OK`: the server received your own, unmodified connection.
+  - `OPEN_BUT_SYN_ALTERED`: the server received a connection, but not the one your laptop sent. A proxy opened its own.
+  - `NO_SYN_AT_SERVER`: nothing arrived. Dropped on the way (check the server's own firewall first).
+
+Server setup:
+
+- Give it a public IP. Private addresses such as `192.168.x.x` and `10.x.x.x` aren't reachable from outside their own network.
+- Open the test ports in the provider's firewall (e.g. the AWS security group) and in the server's OS firewall.
+- Use key-based SSH only, expose only the ports you test, and keep nothing private on the machine.
+- If the IP changes after the server is stopped and started, update the target address (or attach a fixed IP).
+
+*Current status:* the server check works with results from the Windows survey kit (`survey_client.ps1`). Feeding `port_test.py` results into it is planned.
+
+## Example: what one run found
+
+A Block hostel WiFi, compared with a home Jio WiFi baseline (one run each, November 2026). Treat it as an illustration, not a final result.
+
+| Test | Stage where it differed | What happened |
+|---|---|---|
+| SSH (22) to own server | none | Reached the server untouched |
+| FTP (21) to own server | Path integrity | "Connected" in 10 ms; a campus device opened its own connection to the server |
+| HTTP (80, 8080) to own server | HTTP | Campus answered `403 Forbidden` itself; the server was never contacted |
+| HTTPS (443) to own server | Path integrity | A campus device took the connection and waited; the server was never contacted |
+| Ports 23, 25, 2121, 3074, 27015 | TCP connect | Dropped; nothing reached the server |
+| Ping | Reachability | No replies |
+| 15 of 19 gaming websites | TLS | Certificate rejected: the handshake was intercepted based on the site name |
+| DNS for 100 websites | none | Campus DNS matched Google and Cloudflare for every site |
+
+## Privacy
+
+Results files contain your public IP, WiFi name, location and the time of the run. Keep them out of any public repository. If friends run the tool for you, tell them what it records.
+
+## Roadmap
+
+- **UDP tests.** Games, video calls, VPNs and QUIC use UDP, which campuses often treat differently from TCP.
+- **Hostname (SNI) test against your own server**, to tell "blocked by hostname" from "blocked by IP" for a specific site.
+- **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
+- **Application test**: does login, video or upload work, not just the page (headless browser via OpenWPM).
+- **Hop-by-hop probes** (Scapy, TTL-limited packets) to find which router drops a port.
+- **A location × medium summary** across all runs, so students can look up what works where.
 
 ## Limitations
 
-- A report describes one connection at one moment. It shows where a connection fails, not who is responsible.  
-- Throttling and deeper content-based filtering can be invisible to these tests.  
+- A run describes one connection at one moment. It shows where a connection fails, not who is responsible.
+- Throttling and deeper content filtering can be invisible to these tests.
 - Only test networks and servers you're authorised to use.
-
