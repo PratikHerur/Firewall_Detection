@@ -34,7 +34,10 @@ Other columns:
     app_failed_domains    which domains they came from (most failures first)
     app_failed_errors     why, e.g. "ERR_CONNECTION_RESET:2;ERR_TIMED_OUT:1"
 
-Requests the browser cancels by itself (ERR_ABORTED) are normal and not counted.
+Failures caused by the browser itself, not the network, are not counted:
+ERR_ABORTED (the browser cancelled the request), and the browser's own security
+rules: ERR_BLOCKED_BY_ORB, ERR_BLOCKED_BY_RESPONSE, ERR_BLOCKED_BY_CSP and
+ERR_BLOCKED_BY_CLIENT. They happen the same way on every network.
 
 Setup (once; works on Windows, macOS and Linux, Intel/AMD or ARM):
     python -m pip install playwright
@@ -56,6 +59,10 @@ from urllib.parse import urlsplit
 NAV_TIMEOUT_MS = 30000     # give the page this long to load
 SETTLE_MS = 4000           # then wait this long for videos, APIs etc. to start
 MAX_LISTED = 8             # how many domains / types / errors to list
+
+# Failures that come from the browser itself, not the network (same on every network)
+BROWSER_SIDE = ("ERR_ABORTED", "ERR_BLOCKED_BY_ORB", "ERR_BLOCKED_BY_RESPONSE",
+                "ERR_BLOCKED_BY_CSP", "ERR_BLOCKED_BY_CLIENT")
 
 APP_COLUMNS = [
     "app_result", "app_main_status", "app_final_url", "app_left_site", "app_title",
@@ -152,8 +159,8 @@ class AppTester:
         except Exception:
             pass
 
-        # Ignore requests the browser cancelled on its own
-        real = [(u, t, e) for (u, t, e) in failed if "ERR_ABORTED" not in e]
+        # Ignore failures the browser caused itself (cancelled requests, its own security rules)
+        real = [(u, t, e) for (u, t, e) in failed if not any(b in e for b in BROWSER_SIDE)]
         errors = Counter(re.sub(r"^net::", "", e) or "unknown" for _, _, e in real)
 
         data.update({

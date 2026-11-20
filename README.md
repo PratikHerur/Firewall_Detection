@@ -233,7 +233,7 @@ A page pulls in many pieces (scripts, images, video, data), often from other dom
 - `TIMEOUT`: the page never finished loading.
 - `app_left_site = yes`: the page ended up on a different site (a login portal or block page shows up here, in `app_final_url`).
 
-Some pieces (ads, trackers) fail on every network. Compare with another network: a failure that appears only here (e.g. `media` from a video domain) is a partial restriction.
+Failures the browser causes itself are not counted: cancelled requests (`ERR_ABORTED`) and the browser's own security rules (`ERR_BLOCKED_BY_ORB`, `ERR_BLOCKED_BY_RESPONSE`, `ERR_BLOCKED_BY_CSP`, `ERR_BLOCKED_BY_CLIENT`). Some pieces (ads, trackers) still fail on every network. Compare with another network: a failure that appears only here (e.g. `media` from a video domain) is a partial restriction.
 
 ### Rules of thumb
 
