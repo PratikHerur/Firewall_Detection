@@ -29,6 +29,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | 4 | Path integrity | Did the connection reach the real server, or did a device in the middle answer? | [`port_test.py`](src/port_test.py) | `port_selfcheck`, `port_fast_connect` |
 | 5 | TLS | Does the handshake finish with the site's real certificate? | [`https_test.py`](src/https_test.py) | `https_classification`, `https_stage_failed` |
 | 6 | HTTP | Does the site answer, or does a block page come back? | [`https_test.py`](src/https_test.py) | `https_http_status`, `https_block_keyword` |
+| + | UDP | Do calls, clock sync, HTTP/3 and outside DNS get out? (once per run, not per site) | [`udp_test.py`](src/udp_test.py) | `result` in `udp_*.csv` |
 
 **One run shows where a connection stops. Two runs show what the network changed.** A failure can come from the website itself (it doesn't run SSH, or it blocks scripts as bots). To separate that from a network restriction, run the tool on a second network (for example home, or another building) and compare the two with `compare_results.py`. A result that works on one network and fails on the other is a real discrepancy between them.
 
@@ -43,6 +44,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | [`icmp_test.py`](src/icmp_test.py) | Pings the site's IP and records replies, loss and round-trip time | [icmplib](https://github.com/ValentinBELYN/icmplib), [RFC 792 (ICMP)](https://www.rfc-editor.org/rfc/rfc792) |
 | [`https_test.py`](src/https_test.py) | Connects on port 443 and checks TCP, then the TLS handshake and certificate, then the HTTP reply | [Python `ssl`](https://docs.python.org/3/library/ssl.html), [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 8446 (TLS 1.3)](https://www.rfc-editor.org/rfc/rfc8446), [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 9110 (HTTP)](https://www.rfc-editor.org/rfc/rfc9110), [cryptography x509](https://cryptography.io/en/latest/x509/) |
 | [`port_test.py`](src/port_test.py) | Tries TCP connections on several ports, checks the right service answers, and flags connections a middlebox probably answered | [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 9293 (TCP)](https://www.rfc-editor.org/rfc/rfc9293), [RFC 5737 (unroutable test addresses)](https://www.rfc-editor.org/rfc/rfc5737), [RFC 4253 (SSH banner)](https://www.rfc-editor.org/rfc/rfc4253), [RFC 959 (FTP reply)](https://www.rfc-editor.org/rfc/rfc959) |
+| [`udp_test.py`](src/udp_test.py) | Once per run: sends real UDP requests to public services that always answer (outside DNS, STUN for calls, NTP for clock sync, QUIC for HTTP/3) and checks for a valid reply | [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035), [RFC 5389 (STUN)](https://www.rfc-editor.org/rfc/rfc5389), [RFC 5905 (NTP)](https://www.rfc-editor.org/rfc/rfc5905), [RFC 9000 (QUIC, version negotiation)](https://www.rfc-editor.org/rfc/rfc9000) |
 | [`compare_results.py`](src/compare_results.py) | Compares two results files site by site and lists what changed | [Python `csv`](https://docs.python.org/3/library/csv.html) |
 | [`make_tables.py`](src/make_tables.py) | Builds one table per test script (DNS, ICMP, HTTPS, ports) across every location and medium, as a web page and CSVs | [Python `csv`](https://docs.python.org/3/library/csv.html), [Python `html`](https://docs.python.org/3/library/html.html) |
 
@@ -92,8 +94,11 @@ src/results/results_AHostel_WiFi_20261117-143000.csv
 - `--output <file>`: choose the results file name yourself. *(Available)*
 - `--timeout <seconds>`: connect timeout. Default 5. *(Available)*
 - `-v`: print the full result of every test. *(Available)*
+- `--no-udp`: skip the UDP test. *(Available)*
 - `--target <host>`: test one site only. *(Planned)*
 - `--ports <list>`: choose the ports to test. *(Planned; for now, edit `PORTS` in `port_test.py`)*
+
+The UDP test runs once at the start and is saved next to the main results, as `src/results/udp_<location>_<medium>_<time>.csv`.
 
 ### Before you run
 
@@ -118,8 +123,8 @@ python make_tables.py
 
 Reads every results file in `src/results/` and writes `src/results/tables/`:
 
-- `tables.html`: one section per test script (DNS, ICMP, HTTPS, ports). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
-- `dns.csv`, `icmp.csv`, `https.csv`, `ports.csv`, `summary.csv`: the same tables, for Excel.
+- `tables.html`: one section per test script (DNS, ICMP, HTTPS, ports, UDP). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
+- `dns.csv`, `icmp.csv`, `https.csv`, `ports.csv`, `udp.csv`, `summary.csv`: the same tables, for Excel.
 
 If a location and medium was run more than once, the latest run is used. Public IPs are left out of the tables.
 
@@ -159,6 +164,26 @@ Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `l
 - `TLS_TIMEOUT`, `TLS_FAIL`: other handshake failures.
 - `NO_RESPONSE`: TLS worked, but no HTTP data came back.
 - `LOCAL_NO_CA`: this computer's Python has no trusted certificates, so nothing could be checked. Fix with `pip install certifi`.
+
+### UDP (`udp_*.csv`, one row per probe)
+
+UDP has no connection to accept or refuse, so the test uses public services that always answer, and checks the reply really answers our request:
+
+| Probe | Stands for | Port |
+|---|---|---|
+| DNS to 8.8.8.8 and 1.1.1.1 | asking outside DNS servers directly | 53 |
+| STUN (Google, Cloudflare) | video and voice calls (Meet, WhatsApp, Discord) | 19302, 3478 |
+| NTP (Google, Cloudflare, pool.ntp.org) | clock sync | 123 |
+| QUIC (Google, YouTube, Cloudflare) | HTTP/3, the faster way many sites load | 443 |
+
+- `OK`: a valid reply to our exact request came back.
+- `NO_REPLY`: nothing came back. Since these services always answer, this means it was dropped on the way.
+- `REJECTED`: an "unreachable" error came back instead.
+- `BAD_REPLY`: something answered, but wrongly (e.g. "example.com doesn't exist" from a DNS server). A device in the middle may be answering.
+- `SUSPECT_PROXY`: a valid reply in under 2 ms. No public service is that close, so a local device probably answered.
+- `NO_DNS`: the service's name couldn't be resolved, so it wasn't tested.
+
+If QUIC is blocked, websites still load (browsers fall back to TCP); calls with STUN blocked often fail or keep dropping.
 
 ### Rules of thumb
 
@@ -212,7 +237,6 @@ Results files contain your public IP, WiFi name, location and the time of the ru
 
 ## Roadmap
 
-- **UDP tests.** Games, video calls, VPNs and QUIC use UDP, which campuses often treat differently from TCP.
 - **Hostname (SNI) test against your own server**, to tell "blocked by hostname" from "blocked by IP" for a specific site.
 - **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
 - **Application test**: does login, video or upload work, not just the page (headless browser via OpenWPM).

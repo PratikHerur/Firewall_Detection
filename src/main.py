@@ -10,6 +10,9 @@ in order, stage by stage:
     3. https_test.py  TCP -> TLS -> HTTP on port 443
     4. port_test.py   TCP connect + service check on several ports
 
+and, once per run before the sites, udp_test.py (UDP: calls, clock sync,
+HTTP/3, outside DNS), saved to its own udp_<location>_<medium>_<time>.csv.
+
 It prints one summary line per test and writes one row per site to a results
 CSV, so a single command runs the whole probe:
 
@@ -43,6 +46,7 @@ import dns_test2 as dns_test
 import icmp_test
 import https_test
 import port_test
+import udp_test
 
 
 # Output columns, in order. First where/when the row was taken, then the
@@ -337,6 +341,26 @@ def build_row(context, domain, category, result, icmp_result, https_result, port
     return row
 
 
+UDP_CONTEXT = ["run_id", "timestamp_utc", "location", "medium", "ssid"]
+
+
+def run_udp(context, path):
+    """Run the UDP test once for this run and write it to its own CSV."""
+    print("UDP test (calls, clock sync, HTTP/3, outside DNS)...")
+    rows = udp_test.run_all()
+    stamp = utc_now()
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=UDP_CONTEXT + udp_test.UDP_COLUMNS)
+        writer.writeheader()
+        for r in rows:
+            writer.writerow({**{k: context.get(k, "") for k in UDP_CONTEXT},
+                             "timestamp_utc": stamp, **r})
+    for r in rows:
+        ms = f"{r['reply_ms']} ms" if r["reply_ms"] != "" else ""
+        print(f"  {r['service']:<5} {r['host']:<22} {r['result']:<14} {ms}")
+    print()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", default=str(default_site_list()),
@@ -348,6 +372,7 @@ def main(argv=None):
     ap.add_argument("--timeout", type=float, default=5.0)
     ap.add_argument("--resolvers", default="8.8.8.8,1.1.1.1")
     ap.add_argument("-v", "--verbose", action="store_true", help="print the full result of each lookup")
+    ap.add_argument("--no-udp", action="store_true", help="skip the UDP test (run once per run, not per site)")
     args = ap.parse_args(argv)
 
     location = args.location or ask("Location (e.g. home, D Block, Lab CP): ")
@@ -362,6 +387,9 @@ def main(argv=None):
         results_dir = Path(__file__).with_name("results")
         results_dir.mkdir(exist_ok=True)
         output = str(results_dir / f"results_{loc_tag}_{medium}_{stamp}.csv")
+    # the UDP results sit next to the main results file, with a matching name
+    out_path = Path(output)
+    udp_output = out_path.with_name("udp_" + out_path.name.replace("results_", "", 1))
 
     dns_ok, dns_info = dns_test.system_dns_status()
     if not dns_ok:
@@ -396,6 +424,9 @@ def main(argv=None):
     if not sites:
         print("No sites found. Check the --input file (see read_sites in main.py for the formats it accepts).")
         return 1
+
+    if not args.no_udp:
+        run_udp(context, udp_output)
 
     with open(output, "w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=COLUMNS)
@@ -449,6 +480,8 @@ def main(argv=None):
             out.flush()    # keep what's done so far even if the run is interrupted
 
     print(f"\nResults written to {output}")
+    if not args.no_udp:
+        print(f"UDP results written to {udp_output}")
     return 0
 
 

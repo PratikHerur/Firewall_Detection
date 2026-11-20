@@ -3,7 +3,8 @@
 make_tables.py - turn all results files into one table per test script.
 
 Reads every results CSV written by main.py (default: the results/ folder next
-to this script) and builds, for each test script (DNS, ICMP, HTTPS, ports):
+to this script) and builds, for each test script (DNS, ICMP, HTTPS, ports, and
+UDP if the runs include it):
 
   - a SUMMARY table: how many sites got each result, per location + medium
   - a DETAIL table: one row per site, one column per location + medium
@@ -15,7 +16,7 @@ Output (in results/tables/ by default):
   tables.html   all tables on one page; open it in a browser, or send it on.
                 Rows whose result differs between runs are marked, and a
                 checkbox hides the rows that are the same everywhere.
-  dns.csv, icmp.csv, https.csv, ports.csv, summary.csv   the same tables for Excel
+  dns.csv, icmp.csv, https.csv, ports.csv, udp.csv, summary.csv   the same tables for Excel
 
 If the same location + medium was run more than once, the latest run is used.
 Files without a 'location' column (made by older versions) are skipped.
@@ -101,7 +102,7 @@ def load_runs(folder):
     """{(location, medium): {"meta": {...}, "rows": {domain: row}}}, latest run per pair."""
     runs = {}
     for f in sorted(Path(folder).glob("*.csv")):
-        if f.name.startswith("compare_"):
+        if f.name.startswith(("compare_", "udp_")):
             continue
         with open(f, newline="", encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
@@ -193,6 +194,56 @@ def build(runs):
     return keys, labels, ports, tables, summaries
 
 
+# ---- UDP (one small file per run, made by main.py) ------------------------------
+
+UDP_CLASS = {"OK": "good", "SUSPECT_PROXY": "bad", "BAD_REPLY": "bad", "REJECTED": "bad",
+             "NO_REPLY": "bad", "NO_DNS": "neutral", "ERROR": "neutral"}
+
+
+def load_udp(folder):
+    """{(location, medium): {probe: row}} from udp_*.csv, latest run per pair."""
+    found = {}
+    for f in sorted(Path(folder).glob("udp_*.csv")):
+        with open(f, newline="", encoding="utf-8-sig") as fh:
+            rows = list(csv.DictReader(fh))
+        if not rows or "location" not in rows[0]:
+            continue
+        key = (rows[0]["location"], rows[0]["medium"])
+        stamp = rows[0].get("timestamp_utc", "")
+        if key in found and found[key][0] >= stamp:
+            continue
+        found[key] = (stamp, {f"{r['service']} {r['host']}:{r['port']}": r for r in rows})
+    return {k: v[1] for k, v in found.items()}
+
+
+def build_udp(udp, keys):
+    """Detail rows and summary for the UDP section, in the same column order as the other tables."""
+    probes = OrderedDict()
+    for k in keys:
+        for name, r in udp.get(k, {}).items():
+            probes.setdefault(name, r.get("purpose", ""))
+    detail = []
+    for name, purpose in probes.items():
+        cells = []
+        for k in keys:
+            r = udp.get(k, {}).get(name)
+            if not r:
+                cells.append(("not tested", "neutral"))
+                continue
+            v = r["result"]
+            text = f"{v} ({float(r['reply_ms']):.0f} ms)" if v == "OK" and r.get("reply_ms") else v
+            cells.append((text, UDP_CLASS.get(v, "neutral")))
+        values = {c[0].split(" (")[0] for c in cells if c[0] != "not tested"}
+        detail.append({"site": name, "category": purpose, "cells": cells, "differs": len(values) > 1})
+    counts = [Counter() for _ in keys]
+    for row in detail:
+        for i, (v, _) in enumerate(row["cells"]):
+            if v != "not tested":
+                counts[i][v.split(" (")[0]] += 1
+    summary = [(v, [c[v] for c in counts]) for v in sorted({v for c in counts for v in c})]
+    return detail, summary
+
+
 # ---- output -------------------------------------------------------------------
 
 INTRO = {
@@ -207,7 +258,14 @@ INTRO = {
              "a device in the middle probably answered; SIL = connected but silent; UNX = wrong protocol answered; "
              "RST = cut off after connecting; CLS = refused; FLT = no reply; UNR = no route. "
              "A port that is FLT everywhere usually just means the site doesn't use it.",
+    "UDP": "Run once per location and medium (not per site), against public services that always answer UDP: "
+           "outside DNS servers, STUN (video and voice calls), NTP (clock sync) and QUIC (HTTP/3, the fast web). "
+           "OK = valid reply; NO_REPLY = dropped on the way; REJECTED = an 'unreachable' error came back; "
+           "BAD_REPLY = something answered wrongly; SUSPECT_PROXY = answered in under 2 ms, so probably by a "
+           "local device rather than the real service.",
 }
+
+ROW_HEADS = {"UDP": ("Probe", "Used for")}
 
 CSS = """
 :root{--bg:#fbfaf7;--fg:#1f1d1a;--muted:#6b665e;--line:#e4e0d8;--head:#f1eee8;
@@ -268,8 +326,10 @@ def write_html(path, runs, keys, labels, ports, tables, summaries):
     h.append("<label class='toggle'><input type='checkbox' id='onlydiff'> "
              "Show only sites whose result differs between runs (marked ●)</label>")
 
-    head = "<tr><th>Site</th><th>Category</th>" + "".join(f"<th>{esc(l)}</th>" for l in labels) + "</tr>"
+    run_heads = "".join(f"<th>{esc(l)}</th>" for l in labels) + "</tr>"
     for name, detail in tables.items():
+        a, b = ROW_HEADS.get(name, ("Site", "Category"))
+        head = f"<tr><th>{a}</th><th>{b}</th>" + run_heads
         h.append(f"<h2 id='{name.lower()}'>{name}</h2><p class='note'>{esc(INTRO[name])}</p>")
         first = "Port" if name == "Ports" else "Result"
         h.append(f"<h3>Summary</h3><div class='wrap'><table><tr><th>{first}</th>"
@@ -277,7 +337,7 @@ def write_html(path, runs, keys, labels, ports, tables, summaries):
         for v, counts in summaries[name]:
             h.append(f"<tr><td>{esc(v)}</td>" + "".join(f"<td>{esc(c)}</td>" for c in counts) + "</tr>")
         h.append("</table></div>")
-        h.append("<h3>Every site</h3><div class='wrap'><table>" + head)
+        h.append(f"<h3>{'Every probe' if name == 'UDP' else 'Every site'}</h3><div class='wrap'><table>" + head)
         for row in detail:
             cls = "differs" if row["differs"] else "same"
             h.append(f"<tr class='{cls}'><td class='site'>{esc(row['site'])}</td><td class='cat'>{esc(row['category'])}</td>")
@@ -300,7 +360,8 @@ def write_csvs(out, keys, labels, tables, summaries):
     for name, detail in tables.items():
         with open(out / f"{name.lower()}.csv", "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
-            w.writerow(["site", "category", "differs_between_runs"] + labels)
+            a, b = ROW_HEADS.get(name, ("site", "category"))
+            w.writerow([a.lower(), b.lower().replace(" ", "_"), "differs_between_runs"] + labels)
             for row in detail:
                 vals = row["texts"] if name == "Ports" else [v for v, _ in row["cells"]]
                 w.writerow([row["site"], row["category"], "yes" if row["differs"] else ""] + vals)
@@ -325,13 +386,17 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     keys, labels, ports, tables, summaries = build(runs)
+    udp = load_udp(args.results)
+    if any(k in udp for k in keys):
+        tables["UDP"], summaries["UDP"] = build_udp(udp, keys)
     write_html(out / "tables.html", runs, keys, labels, ports, tables, summaries)
     write_csvs(out, keys, labels, tables, summaries)
 
     print(f"\n{len(keys)} runs: " + "; ".join(f"{loc} / {med}" for loc, med in keys))
     print(f"{len(tables['DNS'])} sites, ports {', '.join(map(str, ports))}")
     for name, detail in tables.items():
-        print(f"  {name:<6} sites that differ between runs: {sum(r['differs'] for r in detail)}")
+        what = "probes" if name == "UDP" else "sites"
+        print(f"  {name:<6} {what} that differ between runs: {sum(r['differs'] for r in detail)}")
     print(f"\nWritten to {out}  (open tables.html in a browser)")
 
 
