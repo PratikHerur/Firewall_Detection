@@ -94,11 +94,17 @@ UNTRUSTED_HINTS = (
 
 # Trusted certificates (CA store), the same on every OS
 #
-# Windows and most Linux/macOS Pythons trust the system's certificates. The
-# Python installer from python.org on macOS does not (until "Install
-# Certificates.command" is run), and then EVERY site would look intercepted.
-# So: use the system store if there is one, otherwise the certifi package,
-# and if neither exists, report LOCAL_NO_CA instead of blaming the network.
+# Python checks certificates against the computer's own list of trusted
+# authorities, which isn't complete everywhere:
+#   - Windows only downloads some trusted root certificates the first time a
+#     browser needs them, and Python can't trigger that. A perfectly normal site
+#     (e.g. example.com) can then fail the check.
+#   - The python.org installer on macOS starts with no list at all.
+# Either way, normal sites would look INTERCEPTED. So the tool trusts the
+# system list PLUS the certifi package (the standard public list, the same
+# one Firefox uses). A firewall's own certificate is in neither, so real
+# interception is still caught. If neither list exists, results say
+# LOCAL_NO_CA instead of blaming the network.
 
 def _system_has_cas():
     if sys.platform == "win32":
@@ -115,27 +121,33 @@ def _system_has_cas():
 
 
 def _find_ca_source():
-    if _system_has_cas():
-        return "system", None
     try:
         import certifi
-        return "certifi", certifi.where()
+        certifi_file = certifi.where()
     except ImportError:
-        return "missing", None
+        certifi_file = None
+    system = _system_has_cas()
+    if system and certifi_file:
+        return "system+certifi", certifi_file
+    if system:
+        return "system", None
+    if certifi_file:
+        return "certifi", certifi_file
+    return "missing", None
 
 
 CA_SOURCE, _CA_FILE = _find_ca_source()
 
 
 def ca_store_status():
-    """'system', 'certifi' or 'missing'. main.py warns when it's missing."""
+    """'system+certifi', 'system', 'certifi' or 'missing'. main.py warns when it's missing."""
     return CA_SOURCE
 
 
 def _new_context():
-    context = ssl.create_default_context()
+    context = ssl.create_default_context()        # the system's list
     if _CA_FILE:
-        context.load_verify_locations(cafile=_CA_FILE)
+        context.load_verify_locations(cafile=_CA_FILE)   # plus certifi's
     return context
 
 
@@ -329,7 +341,11 @@ def run_https_test(domain, ip, connect_timeout=CONNECT_TIMEOUT, read_timeout=REA
         # Look at what is actually being presented, without trusting it.
         attempt = _attempt(domain, ip, False, connect_timeout, read_timeout)
 
-    if attempt["error_kind"] is not None:
+    # An untrusted certificate is the more important finding, even if the HTTP
+    # request afterwards got no answer (a middlebox may complete TLS and then go quiet).
+    cert_then_silence = cert_verified is False and attempt["stage_failed"] == "http"
+
+    if attempt["error_kind"] is not None and not cert_then_silence:
         classification = attempt["error_kind"]
         if classification == "CERT_VERIFY":  # cannot normally happen with verify off
             classification = "CERT_ERROR"

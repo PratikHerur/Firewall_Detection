@@ -73,6 +73,19 @@ def https_cell(r):
     return v, cls
 
 
+SNI_CLASS = {"BY_NAME": "bad", "BY_IP": "bad", "BY_NAME_AND_IP": "bad", "NETWORK_DNS_IP": "bad",
+             "UNCLEAR": "warn", "CONTROL_FAILED": "neutral"}
+
+
+def sni_cell(r):
+    if "sni_verdict" not in r:
+        return "not tested", "neutral"          # run made before the SNI test existed
+    v = r.get("sni_verdict", "")
+    if not v:
+        return "not needed", "good"             # HTTPS worked (or no IP), nothing to explain
+    return v, SNI_CLASS.get(v, "neutral")
+
+
 def port_list(rows):
     ports = set()
     for r in rows:
@@ -141,7 +154,7 @@ def build(runs):
     order = sorted(sites, key=lambda d: (sites[d].lower(), d))
 
     tables = OrderedDict()
-    for name, fn in (("DNS", dns_cell), ("ICMP", icmp_cell), ("HTTPS", https_cell)):
+    for name, fn in (("DNS", dns_cell), ("ICMP", icmp_cell), ("HTTPS", https_cell), ("SNI", sni_cell)):
         detail = []
         for d in order:
             cells = []
@@ -170,7 +183,7 @@ def build(runs):
 
     # summaries: count of each result per run
     summaries = OrderedDict()
-    for name in ("DNS", "ICMP", "HTTPS"):
+    for name in ("DNS", "ICMP", "HTTPS", "SNI"):
         counts = [Counter() for _ in keys]
         for row in tables[name]:
             for i, (v, _) in enumerate(row["cells"]):
@@ -254,6 +267,11 @@ INTRO = {
     "HTTPS": "TCP → TLS → HTTP on port 443. OK = real certificate and a reply; INTERCEPTED = certificate not trusted "
              "(often a firewall); TLS_RESET = cut off during the handshake (often filtering by site name); "
              "HTTP_ERROR = the site answered with an error (a 403 is often the site's own bot blocking).",
+    "SNI": "Only for sites whose HTTPS test failed: why? The tool swaps the site's address and name separately using a "
+           "neutral server. BY_NAME = blocked because of the site's name (read from the unencrypted start of the "
+           "connection); BY_IP = blocked because of its address; BY_NAME_AND_IP = both; NETWORK_DNS_IP = the "
+           "address the network's DNS gave fails, but the one from Google/Cloudflare works; UNCLEAR = both swaps "
+           "got through (probably the site itself); not needed = HTTPS worked.",
     "Ports": "TCP connection to each port on the site's IP. OK = the right service answered; PRX = connected too fast, "
              "a device in the middle probably answered; SIL = connected but silent; UNX = wrong protocol answered; "
              "RST = cut off after connecting; CLS = refused; FLT = no reply; UNR = no route. "

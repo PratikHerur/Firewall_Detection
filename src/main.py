@@ -8,6 +8,7 @@ in order, stage by stage:
     1. dns_test2.py   DNS: network resolver vs Google vs Cloudflare
     2. icmp_test.py   ping the IP the DNS test found
     3. https_test.py  TCP -> TLS -> HTTP on port 443
+       sni_test.py    only if HTTPS failed: blocked by address, by name, or bad DNS address?
     4. port_test.py   TCP connect + service check on several ports
 
 and, once per run before the sites, udp_test.py (UDP: calls, clock sync,
@@ -46,6 +47,7 @@ import dns_test2 as dns_test
 import icmp_test
 import https_test
 import port_test
+import sni_test
 import udp_test
 
 
@@ -77,6 +79,7 @@ COLUMNS = (
     + ["icmp_error_type", "icmp_error_message"]
     + https_test.HTTPS_COLUMNS
     + ["https_error_type", "https_error_message"]
+    + sni_test.SNI_COLUMNS
     + port_test.PORT_COLUMNS
     + ["port_error_type", "port_error_message"]
 )
@@ -298,7 +301,7 @@ def read_sites(path):
     return sites
 
 
-def build_row(context, domain, category, result, icmp_result, https_result, port_result):
+def build_row(context, domain, category, result, icmp_result, https_result, sni_result, port_result):
     """Turn the results into one CSV row (a dict keyed by COLUMNS)."""
     d = result["data"]
     e = result["error"] or {}
@@ -332,6 +335,9 @@ def build_row(context, domain, category, result, icmp_result, https_result, port
     https_error = https_result["error"] or {}
     row["https_error_type"] = https_error.get("type", "")
     row["https_error_message"] = https_error.get("message", "")
+
+    # SNI columns (only filled when the HTTPS test failed)
+    row.update(sni_result["data"])
 
     # Port columns
     row.update(port_result["data"])
@@ -397,6 +403,12 @@ def main(argv=None):
         print("         can't be tested (DNS results will say NO_SYSTEM_DNS; the other tests still run")
         print("         using Google and Cloudflare DNS).")
         print(f"         To fix: {dns_info}\n")
+
+    if https_test.ca_store_status() == "system":
+        print("WARNING: the 'certifi' package isn't installed in this Python. Without it, some normal")
+        print("         sites can wrongly show as INTERCEPTED (Windows in particular lacks some")
+        print("         trusted certificates until a browser downloads them). Fix it with:")
+        print(f"         \"{sys.executable}\" -m pip install certifi\n")
 
     if https_test.ca_store_status() == "missing":
         print("WARNING: Python on this computer has no trusted certificates, so the HTTPS test")
@@ -464,6 +476,13 @@ def main(argv=None):
             if args.verbose:
                 print(json.dumps(https_result, indent=2))
 
+            # Only runs when HTTPS failed: was it the address or the name?
+            sni_result = sni_test.run(domain, result["ip"], https_result, result["data"], config)
+            sv = sni_result["data"]["sni_verdict"]
+            if sv:
+                print(f"{'':<28} sni      {sv} (real IP + neutral name: {sni_result['data']['sni_real_ip_neutral_name'] or '-'}, "
+                      f"neutral IP + real name: {sni_result['data']['sni_neutral_ip_real_name'] or '-'})")
+
             port_result = port_test.run(domain, result["ip"], config)
             p = port_result["data"]
             if port_result["status"] == "success":
@@ -476,7 +495,7 @@ def main(argv=None):
             if args.verbose:
                 print(json.dumps(port_result, indent=2))
 
-            writer.writerow(build_row(context, domain, category, result, icmp_result, https_result, port_result))
+            writer.writerow(build_row(context, domain, category, result, icmp_result, https_result, sni_result, port_result))
             out.flush()    # keep what's done so far even if the run is interrupted
 
     print(f"\nResults written to {output}")

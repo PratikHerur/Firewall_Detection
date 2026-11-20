@@ -28,6 +28,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | 3 | TCP connect | Does the port accept a connection, or is it dropped or refused? | [`port_test.py`](src/port_test.py) | `port_<n>_result` |
 | 4 | Path integrity | Did the connection reach the real server, or did a device in the middle answer? | [`port_test.py`](src/port_test.py) | `port_selfcheck`, `port_fast_connect` |
 | 5 | TLS | Does the handshake finish with the site's real certificate? | [`https_test.py`](src/https_test.py) | `https_classification`, `https_stage_failed` |
+| 5b | Name or address? | If HTTPS failed: was it blocked because of the site's address, its name, or a bad address from the network's DNS? | [`sni_test.py`](src/sni_test.py) | `sni_verdict` |
 | 6 | HTTP | Does the site answer, or does a block page come back? | [`https_test.py`](src/https_test.py) | `https_http_status`, `https_block_keyword` |
 | + | UDP | Do calls, clock sync, HTTP/3 and outside DNS get out? (once per run, not per site) | [`udp_test.py`](src/udp_test.py) | `result` in `udp_*.csv` |
 
@@ -43,6 +44,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | [`dns_test2.py`](src/dns_test2.py) | Resolves each site with the network's own DNS, Google and Cloudflare, and classifies the answer | [dnspython](https://dnspython.readthedocs.io/), [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035), [Python `ipaddress`](https://docs.python.org/3/library/ipaddress.html), [Google Public DNS](https://developers.google.com/speed/public-dns), [Cloudflare 1.1.1.1](https://developers.cloudflare.com/1.1.1.1/) |
 | [`icmp_test.py`](src/icmp_test.py) | Pings the site's IP and records replies, loss and round-trip time | [icmplib](https://github.com/ValentinBELYN/icmplib), [RFC 792 (ICMP)](https://www.rfc-editor.org/rfc/rfc792) |
 | [`https_test.py`](src/https_test.py) | Connects on port 443 and checks TCP, then the TLS handshake and certificate, then the HTTP reply | [Python `ssl`](https://docs.python.org/3/library/ssl.html), [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 8446 (TLS 1.3)](https://www.rfc-editor.org/rfc/rfc8446), [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 9110 (HTTP)](https://www.rfc-editor.org/rfc/rfc9110), [cryptography x509](https://cryptography.io/en/latest/x509/) |
+| [`sni_test.py`](src/sni_test.py) | Only when the HTTPS test failed: swaps the site's address and name separately (using a neutral public server) to find out whether the address, the name, or the network DNS's address is the problem | [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 8446 (TLS alerts)](https://www.rfc-editor.org/rfc/rfc8446#section-6), [Python `ssl`](https://docs.python.org/3/library/ssl.html) |
 | [`port_test.py`](src/port_test.py) | Tries TCP connections on several ports, checks the right service answers, and flags connections a middlebox probably answered | [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 9293 (TCP)](https://www.rfc-editor.org/rfc/rfc9293), [RFC 5737 (unroutable test addresses)](https://www.rfc-editor.org/rfc/rfc5737), [RFC 4253 (SSH banner)](https://www.rfc-editor.org/rfc/rfc4253), [RFC 959 (FTP reply)](https://www.rfc-editor.org/rfc/rfc959) |
 | [`udp_test.py`](src/udp_test.py) | Once per run: sends real UDP requests to public services that always answer (outside DNS, STUN for calls, NTP for clock sync, QUIC for HTTP/3) and checks for a valid reply | [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035), [RFC 5389 (STUN)](https://www.rfc-editor.org/rfc/rfc5389), [RFC 5905 (NTP)](https://www.rfc-editor.org/rfc/rfc5905), [RFC 9000 (QUIC, version negotiation)](https://www.rfc-editor.org/rfc/rfc9000) |
 | [`compare_results.py`](src/compare_results.py) | Compares two results files site by site and lists what changed | [Python `csv`](https://docs.python.org/3/library/csv.html) |
@@ -63,13 +65,13 @@ The tool is plain Python, so it runs on any operating system and any processor (
 | Ping | icmplib, or the system `ping` | icmplib (no admin needed) | icmplib if allowed, otherwise the system `ping` (no `sudo` needed) |
 | Network's own DNS | read from Windows settings | read from `/etc/resolv.conf` | read from `/etc/resolv.conf` (with systemd-resolved this is the local stub `127.0.0.53`, which forwards to the network's DNS) |
 | WiFi name | `netsh` | `networksetup` / `ipconfig` | `nmcli`, `iwgetid` or `iw` |
-| Trusted certificates | Windows store | system store, or `certifi` | system store, or `certifi` |
+| Trusted certificates | Windows list + `certifi` | system list + `certifi` | system list + `certifi` |
 
 Notes:
 
 - **Ping:** the `icmp_method` column says how each ping was sent. If nothing can send pings, the result says so instead of guessing.
 - **WiFi name:** best effort. Newer macOS versions may hide it unless the terminal has Location permission; the run works either way, the `ssid` column is just blank.
-- **Certificates:** the Python installer from python.org on macOS starts with no trusted certificates. The tool then uses `certifi` automatically. If `certifi` is missing too, it warns at the start and marks HTTPS results `LOCAL_NO_CA` (a problem with the computer, not the network), so nothing is wrongly reported as intercepted.
+- **Certificates:** the tool trusts the computer's own list of certificate authorities **plus** `certifi` (the standard public list). The computer's list alone isn't complete everywhere: Windows only downloads some trusted roots when a browser first needs them (so a normal site like example.com can fail the check from Python), and the python.org installer on macOS starts with no list at all. Without `certifi`, those normal sites would wrongly look `INTERCEPTED`. A firewall's own certificate is in neither list, so real interception is still caught. If neither list exists, the tool warns at the start and marks HTTPS results `LOCAL_NO_CA` (a problem with the computer, not the network).
 - **DNS:** on a computer where Python can't read any DNS settings, the DNS result is `NO_SYSTEM_DNS` (again, the computer, not the network). The tool warns at the start of the run and says what to check on that system (e.g. `/etc/resolv.conf` on Linux, `scutil --dns` on macOS, `ipconfig /all` on Windows). The other tests still run, using Google and Cloudflare DNS.
 
 ## Usage
@@ -123,8 +125,8 @@ python make_tables.py
 
 Reads every results file in `src/results/` and writes `src/results/tables/`:
 
-- `tables.html`: one section per test script (DNS, ICMP, HTTPS, ports, UDP). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
-- `dns.csv`, `icmp.csv`, `https.csv`, `ports.csv`, `udp.csv`, `summary.csv`: the same tables, for Excel.
+- `tables.html`: one section per test script (DNS, ICMP, HTTPS, SNI, ports, UDP). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
+- `dns.csv`, `icmp.csv`, `https.csv`, `sni.csv`, `ports.csv`, `udp.csv`, `summary.csv`: the same tables, for Excel.
 
 If a location and medium was run more than once, the latest run is used. Public IPs are left out of the tables.
 
@@ -139,6 +141,28 @@ Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `l
 - `SPOOFED`: the network's resolver returned a private or fake address (often a block page). The name is rewritten at DNS.
 - `FAILURE`: no resolver could resolve it. Usually the name doesn't exist.
 - `NO_SYSTEM_DNS`: this computer has no DNS settings Python can read, so the network's resolver wasn't tested. A setup problem, not a block.
+
+### Name or address? (`sni_verdict`)
+
+When the HTTPS test fails, the tool works out why. At the start of every HTTPS connection your computer says the site's name out loud, unencrypted (the SNI), so a firewall can block by **name** as well as by **address**. The tool swaps the two separately, using a neutral public server the network allows (`example.com`, or a fallback):
+
+| Probe | Address | Name sent | Question |
+|---|---|---|---|
+| `sni_real_ip_neutral_name` | the site's | the neutral server's | Is the **address** reachable? |
+| `sni_neutral_ip_real_name` | the neutral server's | the site's | Is the **name** allowed? |
+| `sni_public_dns_ip` | from Google/Cloudflare DNS | the site's | Was the network DNS's address the problem? |
+
+A probe gets through if the server answers the handshake (`handshake`, or a TLS `alert` such as "I don't host that name"). It's blocked on `timeout`, `reset`, `closed`, `tcp_fail` or `not_tls`. `same_cert_as_site` means the neutral server, asked for the site's name, came back with the same (fake) certificate as the failed site connection: something reacting to the name answered.
+
+- `BY_NAME`: blocked because of the site's name.
+- `BY_IP`: blocked because of the site's address.
+- `BY_NAME_AND_IP`: both.
+- `NETWORK_DNS_IP`: the address from the network's DNS fails, but the address Google/Cloudflare DNS gives for the same name works.
+- `UNCLEAR`: both swaps got through. Probably the site itself, or a rule that needs name and address together.
+- `CONTROL_FAILED`: even the neutral server failed here, so this network can't be tested this way.
+- blank: not needed (HTTPS worked, or no address to test).
+
+`closed` (the connection was closed without a TLS answer) is counted as blocked, but a few servers close like this when they don't host a name, so treat a verdict that rests on `closed` with care.
 
 ### Ports (`port_<n>_result`)
 
@@ -237,7 +261,6 @@ Results files contain your public IP, WiFi name, location and the time of the ru
 
 ## Roadmap
 
-- **Hostname (SNI) test against your own server**, to tell "blocked by hostname" from "blocked by IP" for a specific site.
 - **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
 - **Application test**: does login, video or upload work, not just the page (headless browser via OpenWPM).
 - **Hop-by-hop probes** (Scapy, TTL-limited packets) to find which router drops a port.
