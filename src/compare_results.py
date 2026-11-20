@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compare two results CSVs from placeholder_main.py, site by site, and list
+Compare two results CSVs from main.py, site by site, and list
 everything that differs. Use it to turn single runs into network findings:
 
     python compare_results.py results_home_WiFi_....csv results_DBlock_WiFi_....csv

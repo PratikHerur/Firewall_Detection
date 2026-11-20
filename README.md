@@ -23,14 +23,27 @@ A connection to a website goes through stages in order. Each stage depends on th
 
 | # | Stage | Question | Module | Key column |
 |---|---|---|---|---|
-| 1 | DNS | Does the name resolve, and does the network's resolver agree with public ones? | `dns_test2.py` | `classification` |
-| 2 | Reachability | Do ping replies come back? | `icmp_test.py` | `icmp_success` |
-| 3 | TCP connect | Does the port accept a connection, or is it dropped or refused? | `port_test.py` | `port_<n>_result` |
-| 4 | Path integrity | Did the connection reach the real server, or did a device in the middle answer? | `port_test.py` | `port_selfcheck`, `port_fast_connect` |
-| 5 | TLS | Does the handshake finish with the site's real certificate? | `https_test.py` | `https_classification`, `https_stage_failed` |
-| 6 | HTTP | Does the site answer, or does a block page come back? | `https_test.py` | `https_http_status`, `https_block_keyword` |
+| 1 | DNS | Does the name resolve, and does the network's resolver agree with public ones? | [`dns_test2.py`](src/dns_test2.py) | `classification` |
+| 2 | Reachability | Do ping replies come back? | [`icmp_test.py`](src/icmp_test.py) | `icmp_success` |
+| 3 | TCP connect | Does the port accept a connection, or is it dropped or refused? | [`port_test.py`](src/port_test.py) | `port_<n>_result` |
+| 4 | Path integrity | Did the connection reach the real server, or did a device in the middle answer? | [`port_test.py`](src/port_test.py) | `port_selfcheck`, `port_fast_connect` |
+| 5 | TLS | Does the handshake finish with the site's real certificate? | [`https_test.py`](src/https_test.py) | `https_classification`, `https_stage_failed` |
+| 6 | HTTP | Does the site answer, or does a block page come back? | [`https_test.py`](src/https_test.py) | `https_http_status`, `https_block_keyword` |
 
 **One run shows where a connection stops. Two runs show what the network changed.** A failure can come from the website itself (it doesn't run SSH, or it blocks scripts as bots). To separate that from a network restriction, run the tool on a second network (for example home, or another building) and compare the two with `compare_results.py`. A result that works on one network and fails on the other is a real discrepancy between them.
+
+## The scripts
+
+[`main.py`](src/main.py) is the one script you run. It calls the four test modules in order for every site and writes everything to one results file. The other scripts are listed so you can see what each stage does and where its method comes from.
+
+| Script | What it does | Sources |
+|---|---|---|
+| [`main.py`](src/main.py) | Runs every test for every site, records where and when the run happened, writes the results CSV | Public IP lookup: [ipify](https://www.ipify.org/), [ifconfig.me](https://ifconfig.me/) |
+| [`dns_test2.py`](src/dns_test2.py) | Resolves each site with the network's own DNS, Google and Cloudflare, and classifies the answer | [dnspython](https://dnspython.readthedocs.io/), [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035), [Python `ipaddress`](https://docs.python.org/3/library/ipaddress.html), [Google Public DNS](https://developers.google.com/speed/public-dns), [Cloudflare 1.1.1.1](https://developers.cloudflare.com/1.1.1.1/) |
+| [`icmp_test.py`](src/icmp_test.py) | Pings the site's IP and records replies, loss and round-trip time | [icmplib](https://github.com/ValentinBELYN/icmplib), [RFC 792 (ICMP)](https://www.rfc-editor.org/rfc/rfc792) |
+| [`https_test.py`](src/https_test.py) | Connects on port 443 and checks TCP, then the TLS handshake and certificate, then the HTTP reply | [Python `ssl`](https://docs.python.org/3/library/ssl.html), [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 8446 (TLS 1.3)](https://www.rfc-editor.org/rfc/rfc8446), [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 9110 (HTTP)](https://www.rfc-editor.org/rfc/rfc9110), [cryptography x509](https://cryptography.io/en/latest/x509/) |
+| [`port_test.py`](src/port_test.py) | Tries TCP connections on several ports, checks the right service answers, and flags connections a middlebox probably answered | [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 9293 (TCP)](https://www.rfc-editor.org/rfc/rfc9293), [RFC 5737 (unroutable test addresses)](https://www.rfc-editor.org/rfc/rfc5737), [RFC 4253 (SSH banner)](https://www.rfc-editor.org/rfc/rfc4253), [RFC 959 (FTP reply)](https://www.rfc-editor.org/rfc/rfc959) |
+| [`compare_results.py`](src/compare_results.py) | Compares two results files site by site and lists what changed | [Python `csv`](https://docs.python.org/3/library/csv.html) |
 
 ## Requirements
 
@@ -43,20 +56,20 @@ A connection to a website goes through stages in order. Each stage depends on th
 
 ```sh
 cd src
-python placeholder_main.py --location "A Block" --medium WiFi
+python main.py --location "A Hostel" --medium WiFi
 ```
 
-If you leave out `--location` or `--medium`, it asks for them. It tests every site in `websites.csv` and writes a **new** file each run into a `results` folder (created next to the script), named after where and when you ran it:
+If you leave out `--location` or `--medium`, it asks for them. It tests every site listed through `websites.csv` (the category files in `data_sheets/`) and writes a **new** file each run into a `results` folder (created next to the script), named after where and when you ran it:
 
 ```
-src/results/results_ABlock_WiFi_20261117-143000.csv
+src/results/results_AHostel_WiFi_20261117-143000.csv
 ```
 
 ### Options
 
 - `--location <name>`: where you are, e.g. `home`, `"D Block"`, `"Lab CP"`. *(Available)*
 - `--medium <WiFi|Ethernet|Other>`: the connection you're testing. *(Available)*
-- `--input <file>`: a CSV with a `domain` column, or one domain per line. Default: `websites.csv`. *(Available)*
+- `--input <file or folder>`: the sites to test. Default: `websites.csv` in the repo's main folder, which is an index: each row names a category (`Sheet_Name`) and points to that category's site list in `data_sheets/` (`Relative_File_Path`). You can also give one category file (e.g. `--input "../data_sheets/Gaming.csv"`), the whole `data_sheets` folder, or any list with one domain or link per line. Full links are cut down to the hostname, and each result row records the site's `category`. *(Available)*
 - `--output <file>`: choose the results file name yourself. *(Available)*
 - `--timeout <seconds>`: connect timeout. Default 5. *(Available)*
 - `-v`: print the full result of every test. *(Available)*
