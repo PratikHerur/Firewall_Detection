@@ -30,6 +30,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | 5 | TLS | Does the handshake finish with the site's real certificate? | [`https_test.py`](src/https_test.py) | `https_classification`, `https_stage_failed` |
 | 5b | Name or address? | If HTTPS failed: was it blocked because of the site's address, its name, or a bad address from the network's DNS? | [`sni_test.py`](src/sni_test.py) | `sni_verdict` |
 | 6 | HTTP | Does the site answer, or does a block page come back? | [`https_test.py`](src/https_test.py) | `https_http_status`, `https_block_keyword` |
+| 7 | Application | Does the site actually work in a real browser, or do some pieces (video, scripts, login) fail? (with `--app`) | [`app_test.py`](src/app_test.py) | `app_result`, `app_failed_types` |
 | + | UDP | Do calls, clock sync, HTTP/3 and outside DNS get out? (once per run, not per site) | [`udp_test.py`](src/udp_test.py) | `result` in `udp_*.csv` |
 
 **One run shows where a connection stops. Two runs show what the network changed.** A failure can come from the website itself (it doesn't run SSH, or it blocks scripts as bots). To separate that from a network restriction, run the tool on a second network (for example home, or another building) and compare the two with `compare_results.py`. A result that works on one network and fails on the other is a real discrepancy between them.
@@ -46,6 +47,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 | [`https_test.py`](src/https_test.py) | Connects on port 443 and checks TCP, then the TLS handshake and certificate, then the HTTP reply | [Python `ssl`](https://docs.python.org/3/library/ssl.html), [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 8446 (TLS 1.3)](https://www.rfc-editor.org/rfc/rfc8446), [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 9110 (HTTP)](https://www.rfc-editor.org/rfc/rfc9110), [cryptography x509](https://cryptography.io/en/latest/x509/) |
 | [`sni_test.py`](src/sni_test.py) | Only when the HTTPS test failed: swaps the site's address and name separately (using a neutral public server) to find out whether the address, the name, or the network DNS's address is the problem | [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 8446 (TLS alerts)](https://www.rfc-editor.org/rfc/rfc8446#section-6), [Python `ssl`](https://docs.python.org/3/library/ssl.html) |
 | [`port_test.py`](src/port_test.py) | Tries TCP connections on several ports, checks the right service answers, and flags connections a middlebox probably answered | [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 9293 (TCP)](https://www.rfc-editor.org/rfc/rfc9293), [RFC 5737 (unroutable test addresses)](https://www.rfc-editor.org/rfc/rfc5737), [RFC 4253 (SSH banner)](https://www.rfc-editor.org/rfc/rfc4253), [RFC 959 (FTP reply)](https://www.rfc-editor.org/rfc/rfc959) |
+| [`app_test.py`](src/app_test.py) | With `--app`: opens each site in a real headless browser and records every piece of the page that failed to load, what kind it was and why | [Playwright for Python](https://playwright.dev/python/), [Chromium network error codes](https://source.chromium.org/chromium/chromium/src/+/main:net/base/net_error_list.h) |
 | [`udp_test.py`](src/udp_test.py) | Once per run: sends real UDP requests to public services that always answer (outside DNS, STUN for calls, NTP for clock sync, QUIC for HTTP/3) and checks for a valid reply | [RFC 1035 (DNS)](https://www.rfc-editor.org/rfc/rfc1035), [RFC 5389 (STUN)](https://www.rfc-editor.org/rfc/rfc5389), [RFC 5905 (NTP)](https://www.rfc-editor.org/rfc/rfc5905), [RFC 9000 (QUIC, version negotiation)](https://www.rfc-editor.org/rfc/rfc9000) |
 | [`compare_results.py`](src/compare_results.py) | Compares two results files site by site and lists what changed | [Python `csv`](https://docs.python.org/3/library/csv.html) |
 | [`make_tables.py`](src/make_tables.py) | Builds one table per test script (DNS, ICMP, HTTPS, ports) across every location and medium, as a web page and CSVs | [Python `csv`](https://docs.python.org/3/library/csv.html), [Python `html`](https://docs.python.org/3/library/html.html) |
@@ -53,7 +55,7 @@ A connection to a website goes through stages in order. Each stage depends on th
 ## Requirements
 
 - Python 3.9 or newer
-- From the repo's main folder: `pip install -r requirements.txt` (dnspython, icmplib, certifi, cryptography)
+- From the repo's main folder: `python -m pip install -r requirements.txt` (dnspython, icmplib, certifi, cryptography)
 
 ### Works on Windows, macOS and Linux
 
@@ -97,10 +99,21 @@ src/results/results_AHostel_WiFi_20261117-143000.csv
 - `--timeout <seconds>`: connect timeout. Default 5. *(Available)*
 - `-v`: print the full result of every test. *(Available)*
 - `--no-udp`: skip the UDP test. *(Available)*
+- `--app`: also open every site in a real browser (application test). Adds about 10 seconds per site and needs Playwright (see below). *(Available)*
 - `--target <host>`: test one site only. *(Planned)*
 - `--ports <list>`: choose the ports to test. *(Planned; for now, edit `PORTS` in `port_test.py`)*
 
 The UDP test runs once at the start and is saved next to the main results, as `src/results/udp_<location>_<medium>_<time>.csv`.
+
+### Optional: the application test (`--app`)
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python main.py --location "A Hostel" --medium WiFi --app
+```
+
+On Linux, if the browser complains about missing libraries: `python -m playwright install-deps chromium`. If Playwright isn't installed, the run still works; it warns and marks `app_result` as `NOT_AVAILABLE`.
 
 ### Before you run
 
@@ -125,8 +138,8 @@ python make_tables.py
 
 Reads every results file in `src/results/` and writes `src/results/tables/`:
 
-- `tables.html`: one section per test script (DNS, ICMP, HTTPS, SNI, ports, UDP). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
-- `dns.csv`, `icmp.csv`, `https.csv`, `sni.csv`, `ports.csv`, `udp.csv`, `summary.csv`: the same tables, for Excel.
+- `tables.html`: one section per test script (DNS, ICMP, HTTPS, SNI, application, ports, UDP). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
+- `dns.csv`, `icmp.csv`, `https.csv`, `sni.csv`, `app.csv`, `ports.csv`, `udp.csv`, `summary.csv`: the same tables, for Excel.
 
 If a location and medium was run more than once, the latest run is used. Public IPs are left out of the tables.
 
@@ -209,6 +222,19 @@ UDP has no connection to accept or refuse, so the test uses public services that
 
 If QUIC is blocked, websites still load (browsers fall back to TCP); calls with STUN blocked often fail or keep dropping.
 
+### Application (`app_result`, with `--app`)
+
+A page pulls in many pieces (scripts, images, video, data), often from other domains. A network can block just one of them, so the page opens but the video never plays. The browser test records every piece that failed:
+
+- `LOADED`: the page and every piece of it loaded.
+- `LOADED_WITH_FAILURES`: the page loaded, but some pieces failed. `app_failed_types` says what kind (`media` = video/audio, `script`, `image`, `xhr`/`fetch` = data the page asks for), `app_failed_domains` where from, and `app_failed_errors` why (e.g. `ERR_CONNECTION_RESET`).
+- `HTTP_ERROR_<code>`: the page answered with an error.
+- `FAILED_<reason>`: the page itself didn't load; the reason is the browser's own (e.g. `FAILED_ERR_CONNECTION_RESET`, `FAILED_ERR_CERT_AUTHORITY_INVALID`).
+- `TIMEOUT`: the page never finished loading.
+- `app_left_site = yes`: the page ended up on a different site (a login portal or block page shows up here, in `app_final_url`).
+
+Some pieces (ads, trackers) fail on every network. Compare with another network: a failure that appears only here (e.g. `media` from a video domain) is a partial restriction.
+
 ### Rules of thumb
 
 - **Read stage by stage.** A DNS failure explains everything after it.
@@ -262,7 +288,6 @@ Results files contain your public IP, WiFi name, location and the time of the ru
 ## Roadmap
 
 - **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
-- **Application test**: does login, video or upload work, not just the page (headless browser via OpenWPM).
 - **Hop-by-hop probes** (Scapy, TTL-limited packets) to find which router drops a port.
 
 ## Limitations

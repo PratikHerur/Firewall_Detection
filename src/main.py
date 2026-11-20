@@ -10,6 +10,8 @@ in order, stage by stage:
     3. https_test.py  TCP -> TLS -> HTTP on port 443
        sni_test.py    only if HTTPS failed: blocked by address, by name, or bad DNS address?
     4. port_test.py   TCP connect + service check on several ports
+    5. app_test.py    (only with --app) open the site in a real browser and
+                      record every piece that failed to load
 
 and, once per run before the sites, udp_test.py (UDP: calls, clock sync,
 HTTP/3, outside DNS), saved to its own udp_<location>_<medium>_<time>.csv.
@@ -20,6 +22,7 @@ CSV, so a single command runs the whole probe:
     python main.py --location "A Hostel" --medium WiFi
     python main.py --location Lab --medium Ethernet
     python main.py --location home --medium WiFi --input mylist.csv -v
+    python main.py --location "A Hostel" --medium WiFi --app     # + browser test
 
 If --location / --medium are left out, it asks for them.
 Each run writes a NEW file, results/results_<location>_<medium>_<time>.csv
@@ -48,6 +51,7 @@ import icmp_test
 import https_test
 import port_test
 import sni_test
+import app_test
 import udp_test
 
 
@@ -82,6 +86,7 @@ COLUMNS = (
     + sni_test.SNI_COLUMNS
     + port_test.PORT_COLUMNS
     + ["port_error_type", "port_error_message"]
+    + app_test.APP_COLUMNS
 )
 
 MEDIUMS = ("WiFi", "Ethernet", "Other")
@@ -301,7 +306,7 @@ def read_sites(path):
     return sites
 
 
-def build_row(context, domain, category, result, icmp_result, https_result, sni_result, port_result):
+def build_row(context, domain, category, result, icmp_result, https_result, sni_result, port_result, app_result=None):
     """Turn the results into one CSV row (a dict keyed by COLUMNS)."""
     d = result["data"]
     e = result["error"] or {}
@@ -344,6 +349,10 @@ def build_row(context, domain, category, result, icmp_result, https_result, sni_
     port_error = port_result["error"] or {}
     row["port_error_type"] = port_error.get("type", "")
     row["port_error_message"] = port_error.get("message", "")
+
+    # Application test columns (blank unless the run used --app)
+    if app_result:
+        row.update(app_result["data"])
     return row
 
 
@@ -378,6 +387,8 @@ def main(argv=None):
     ap.add_argument("--timeout", type=float, default=5.0)
     ap.add_argument("--resolvers", default="8.8.8.8,1.1.1.1")
     ap.add_argument("-v", "--verbose", action="store_true", help="print the full result of each lookup")
+    ap.add_argument("--app", action="store_true",
+                    help="also open every site in a real browser (application test, about 10 s per site; needs Playwright)")
     ap.add_argument("--no-udp", action="store_true", help="skip the UDP test (run once per run, not per site)")
     args = ap.parse_args(argv)
 
@@ -440,6 +451,16 @@ def main(argv=None):
     if not args.no_udp:
         run_udp(context, udp_output)
 
+    tester = None
+    if args.app:
+        print("Starting the browser for the application test...")
+        tester = app_test.AppTester()
+        if tester.available:
+            print("  ready\n")
+        else:
+            print(f"  WARNING: {tester.problem}")
+            print("  The run continues without the application test (app_result = NOT_AVAILABLE).\n")
+
     with open(output, "w", newline="", encoding="utf-8") as out:
         writer = csv.DictWriter(out, fieldnames=COLUMNS)
         writer.writeheader()
@@ -495,8 +516,19 @@ def main(argv=None):
             if args.verbose:
                 print(json.dumps(port_result, indent=2))
 
-            writer.writerow(build_row(context, domain, category, result, icmp_result, https_result, sni_result, port_result))
+            app_result = None
+            if tester is not None:
+                app_result = tester.check(domain)
+                a = app_result["data"]
+                extra = f", {a['app_failed']} pieces failed ({a['app_failed_types']})" if a["app_failed"] else ""
+                print(f"{'':<28} app      {a['app_result']}{extra}")
+
+            writer.writerow(build_row(context, domain, category, result, icmp_result, https_result, sni_result,
+                                      port_result, app_result))
             out.flush()    # keep what's done so far even if the run is interrupted
+
+    if tester is not None:
+        tester.close()
 
     print(f"\nResults written to {output}")
     if not args.no_udp:

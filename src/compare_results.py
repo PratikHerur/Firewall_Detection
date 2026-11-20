@@ -28,10 +28,15 @@ FIELDS = [
     ("https_status", "https_http_status"),
     ("https_cert_verified", "https_cert_verified"),
     ("https_block_keyword", "https_block_keyword"),
+    ("sni", "sni_verdict"),
+    ("app", "app_result"),
+    ("app_failed_types", "app_failed_types"),
 ]
 
 # Results that mean "this works"; used to label a change as blocked / unblocked
-GOOD = {"OK", "SUCCESS", "yes", "OPEN_VERIFIED", "True"}
+GOOD = {"OK", "SUCCESS", "yes", "OPEN_VERIFIED", "True", "LOADED"}
+# Tests where an empty value means "nothing wrong" (no verdict needed, no failures, no block word)
+BLANK_IS_GOOD = {"sni", "app_failed_types", "https_block_keyword", "port_fast_connect"}
 
 
 def load(path):
@@ -45,10 +50,11 @@ def load(path):
     return by_domain, label, list(rows[0].keys())
 
 
-def direction(a, b):
-    if a in GOOD and b not in GOOD:
+def direction(test, a, b):
+    good = GOOD | ({""} if test in BLANK_IS_GOOD else set())
+    if a in good and b not in good:
         return "WORSE"
-    if b in GOOD and a not in GOOD:
+    if b in good and a not in good:
         return "BETTER"
     return "CHANGED"
 
@@ -73,7 +79,7 @@ def main():
             if va != vb:
                 changes.append({"domain": domain, "test": name,
                                 "baseline": va or "(blank)", "this_network": vb or "(blank)",
-                                "direction": direction(va, vb)})
+                                "direction": direction(name, va, vb)})
 
     out = Path(b_path).with_name(f"compare_{Path(a_path).stem}_vs_{Path(b_path).stem}.csv")
     with open(out, "w", newline="", encoding="utf-8") as f:

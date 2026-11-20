@@ -51,6 +51,9 @@ PORT_SHORT = OrderedDict([
 ])
 
 
+NOT_RESULTS = {"not tested", "not run"}   # cells that aren't a result, ignored when comparing runs
+
+
 def dns_cell(r):
     v = r.get("classification", "")
     return v, DNS_CLASS.get(v, "neutral")
@@ -84,6 +87,23 @@ def sni_cell(r):
     if not v:
         return "not needed", "good"             # HTTPS worked (or no IP), nothing to explain
     return v, SNI_CLASS.get(v, "neutral")
+
+
+def app_cell(r):
+    if "app_result" not in r:
+        return "not tested", "neutral"          # run made before the application test existed
+    v = r.get("app_result", "")
+    if not v:
+        return "not run", "neutral"             # run without --app
+    if v == "LOADED_WITH_FAILURES" and r.get("app_failed"):
+        return f"{v} ({r['app_failed']} failed: {r.get('app_failed_types', '')})", "warn"
+    if v == "LOADED":
+        return v, "good"
+    if v.startswith("HTTP_ERROR"):
+        return v, "warn"
+    if v == "NOT_AVAILABLE":
+        return v, "neutral"
+    return v, "bad"                              # FAILED_..., TIMEOUT
 
 
 def port_list(rows):
@@ -154,14 +174,15 @@ def build(runs):
     order = sorted(sites, key=lambda d: (sites[d].lower(), d))
 
     tables = OrderedDict()
-    for name, fn in (("DNS", dns_cell), ("ICMP", icmp_cell), ("HTTPS", https_cell), ("SNI", sni_cell)):
+    for name, fn in (("DNS", dns_cell), ("ICMP", icmp_cell), ("HTTPS", https_cell), ("SNI", sni_cell),
+                     ("App", app_cell)):
         detail = []
         for d in order:
             cells = []
             for k in keys:
                 r = runs[k]["rows"].get(d)
                 cells.append(fn(r) if r else ("not tested", "neutral"))
-            values = {c[0].split(" (")[0] for c in cells if c[0] != "not tested"}
+            values = {c[0].split(" (")[0] for c in cells if c[0] not in NOT_RESULTS}
             detail.append({"site": d, "category": sites[d], "cells": cells, "differs": len(values) > 1})
         tables[name] = detail
 
@@ -183,11 +204,11 @@ def build(runs):
 
     # summaries: count of each result per run
     summaries = OrderedDict()
-    for name in ("DNS", "ICMP", "HTTPS", "SNI"):
+    for name in ("DNS", "ICMP", "HTTPS", "SNI", "App"):
         counts = [Counter() for _ in keys]
         for row in tables[name]:
             for i, (v, _) in enumerate(row["cells"]):
-                if v != "not tested":
+                if v not in NOT_RESULTS:
                     counts[i][v.split(" (")[0]] += 1
         results = sorted({v for c in counts for v in c})
         summaries[name] = [(v, [c[v] for c in counts]) for v in results]
@@ -246,12 +267,12 @@ def build_udp(udp, keys):
             v = r["result"]
             text = f"{v} ({float(r['reply_ms']):.0f} ms)" if v == "OK" and r.get("reply_ms") else v
             cells.append((text, UDP_CLASS.get(v, "neutral")))
-        values = {c[0].split(" (")[0] for c in cells if c[0] != "not tested"}
+        values = {c[0].split(" (")[0] for c in cells if c[0] not in NOT_RESULTS}
         detail.append({"site": name, "category": purpose, "cells": cells, "differs": len(values) > 1})
     counts = [Counter() for _ in keys]
     for row in detail:
         for i, (v, _) in enumerate(row["cells"]):
-            if v != "not tested":
+            if v not in NOT_RESULTS:
                 counts[i][v.split(" (")[0]] += 1
     summary = [(v, [c[v] for c in counts]) for v in sorted({v for c in counts for v in c})]
     return detail, summary
@@ -272,6 +293,11 @@ INTRO = {
            "connection); BY_IP = blocked because of its address; BY_NAME_AND_IP = both; NETWORK_DNS_IP = the "
            "address the network's DNS gave fails, but the one from Google/Cloudflare works; UNCLEAR = both swaps "
            "got through (probably the site itself); not needed = HTTPS worked.",
+    "App": "Only for runs made with --app: each site opened in a real browser. LOADED = the page and every piece of it "
+           "loaded; LOADED_WITH_FAILURES = the page loaded but some pieces failed (media = video/audio, script, image, "
+           "xhr/fetch = data the page asks for); HTTP_ERROR = the page answered with an error; FAILED_... = the page "
+           "itself didn't load (the browser's own reason); TIMEOUT = it never finished loading. Some failures (ads, "
+           "trackers) happen on every network, so look for failures that appear on one network and not another.",
     "Ports": "TCP connection to each port on the site's IP. OK = the right service answered; PRX = connected too fast, "
              "a device in the middle probably answered; SIL = connected but silent; UNX = wrong protocol answered; "
              "RST = cut off after connecting; CLS = refused; FLT = no reply; UNR = no route. "
