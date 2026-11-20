@@ -44,19 +44,38 @@ A connection to a website goes through stages in order. Each stage depends on th
 | [`https_test.py`](src/https_test.py) | Connects on port 443 and checks TCP, then the TLS handshake and certificate, then the HTTP reply | [Python `ssl`](https://docs.python.org/3/library/ssl.html), [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 8446 (TLS 1.3)](https://www.rfc-editor.org/rfc/rfc8446), [RFC 6066 (SNI)](https://www.rfc-editor.org/rfc/rfc6066), [RFC 9110 (HTTP)](https://www.rfc-editor.org/rfc/rfc9110), [cryptography x509](https://cryptography.io/en/latest/x509/) |
 | [`port_test.py`](src/port_test.py) | Tries TCP connections on several ports, checks the right service answers, and flags connections a middlebox probably answered | [Python `socket`](https://docs.python.org/3/library/socket.html), [RFC 9293 (TCP)](https://www.rfc-editor.org/rfc/rfc9293), [RFC 5737 (unroutable test addresses)](https://www.rfc-editor.org/rfc/rfc5737), [RFC 4253 (SSH banner)](https://www.rfc-editor.org/rfc/rfc4253), [RFC 959 (FTP reply)](https://www.rfc-editor.org/rfc/rfc959) |
 | [`compare_results.py`](src/compare_results.py) | Compares two results files site by site and lists what changed | [Python `csv`](https://docs.python.org/3/library/csv.html) |
+| [`make_tables.py`](src/make_tables.py) | Builds one table per test script (DNS, ICMP, HTTPS, ports) across every location and medium, as a web page and CSVs | [Python `csv`](https://docs.python.org/3/library/csv.html), [Python `html`](https://docs.python.org/3/library/html.html) |
 
 ## Requirements
 
 - Python 3.9 or newer
-- `pip install dnspython icmplib`
-- Optional: `pip install cryptography` (lets the HTTPS test describe certificates that fail verification, which helps identify interception)
-- Ping may need an administrator or root terminal. If the ICMP test reports a permission error, rerun from an elevated terminal.
+- From the repo's main folder: `pip install -r requirements.txt` (dnspython, icmplib, certifi, cryptography)
+
+### Works on Windows, macOS and Linux
+
+The tool is plain Python, so it runs on any operating system and any processor (Intel/AMD or ARM, e.g. Apple Silicon Macs or a Raspberry Pi). The parts that differ between systems are handled for you:
+
+| | Windows | macOS | Linux |
+|---|---|---|---|
+| Command | `python main.py ...` | `python3 main.py ...` | `python3 main.py ...` |
+| Ping | icmplib, or the system `ping` | icmplib (no admin needed) | icmplib if allowed, otherwise the system `ping` (no `sudo` needed) |
+| Network's own DNS | read from Windows settings | read from `/etc/resolv.conf` | read from `/etc/resolv.conf` (with systemd-resolved this is the local stub `127.0.0.53`, which forwards to the network's DNS) |
+| WiFi name | `netsh` | `networksetup` / `ipconfig` | `nmcli`, `iwgetid` or `iw` |
+| Trusted certificates | Windows store | system store, or `certifi` | system store, or `certifi` |
+
+Notes:
+
+- **Ping:** the `icmp_method` column says how each ping was sent. If nothing can send pings, the result says so instead of guessing.
+- **WiFi name:** best effort. Newer macOS versions may hide it unless the terminal has Location permission; the run works either way, the `ssid` column is just blank.
+- **Certificates:** the Python installer from python.org on macOS starts with no trusted certificates. The tool then uses `certifi` automatically. If `certifi` is missing too, it warns at the start and marks HTTPS results `LOCAL_NO_CA` (a problem with the computer, not the network), so nothing is wrongly reported as intercepted.
+- **DNS:** on a computer where Python can't read any DNS settings, the DNS result is `NO_SYSTEM_DNS` (again, the computer, not the network). The tool warns at the start of the run and says what to check on that system (e.g. `/etc/resolv.conf` on Linux, `scutil --dns` on macOS, `ipconfig /all` on Windows). The other tests still run, using Google and Cloudflare DNS.
 
 ## Usage
 
 ```sh
 cd src
-python main.py --location "A Hostel" --medium WiFi
+python main.py --location "A Hostel" --medium WiFi     # Windows
+python3 main.py --location "A Hostel" --medium WiFi    # macOS / Linux
 ```
 
 If you leave out `--location` or `--medium`, it asks for them. It tests every site listed through `websites.csv` (the category files in `data_sheets/`) and writes a **new** file each run into a `results` folder (created next to the script), named after where and when you ran it:
@@ -91,6 +110,19 @@ python compare_results.py results/results_home_WiFi_....csv results/results_ABlo
 
 The first file is the baseline. The script lists every result that differs, per site and per test, labelled `WORSE` (worked on the baseline, fails here), `BETTER` or `CHANGED`, and saves the list as `compare_<baseline>_vs_<other>.csv`.
 
+### Make tables for every location and medium
+
+```sh
+python make_tables.py
+```
+
+Reads every results file in `src/results/` and writes `src/results/tables/`:
+
+- `tables.html`: one section per test script (DNS, ICMP, HTTPS, ports). Each has a summary (how many sites got each result, per location and medium) and a table of every site, with one column per location and medium. Sites whose result differs between runs are marked ●, and a checkbox hides the rest. Open it in a browser or send it on.
+- `dns.csv`, `icmp.csv`, `https.csv`, `ports.csv`, `summary.csv`: the same tables, for Excel.
+
+If a location and medium was run more than once, the latest run is used. Public IPs are left out of the tables.
+
 ## Reading the results
 
 Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `location`, `medium`, `ssid`, `public_ip`. Then read each site left to right, stage by stage. The first stage that isn't normal is the one that matters; later stages usually just follow from it.
@@ -101,6 +133,7 @@ Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `l
 - `BLOCKED`: the network's resolver failed, but Google or Cloudflare answered. The name is filtered at DNS.
 - `SPOOFED`: the network's resolver returned a private or fake address (often a block page). The name is rewritten at DNS.
 - `FAILURE`: no resolver could resolve it. Usually the name doesn't exist.
+- `NO_SYSTEM_DNS`: this computer has no DNS settings Python can read, so the network's resolver wasn't tested. A setup problem, not a block.
 
 ### Ports (`port_<n>_result`)
 
@@ -125,6 +158,7 @@ Every row starts with where and when it was taken: `run_id`, `timestamp_utc`, `l
 - `TLS_RESET`: reset during the handshake. This often means filtering on the hostname (SNI).
 - `TLS_TIMEOUT`, `TLS_FAIL`: other handshake failures.
 - `NO_RESPONSE`: TLS worked, but no HTTP data came back.
+- `LOCAL_NO_CA`: this computer's Python has no trusted certificates, so nothing could be checked. Fix with `pip install certifi`.
 
 ### Rules of thumb
 
@@ -183,7 +217,6 @@ Results files contain your public IP, WiFi name, location and the time of the ru
 - **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
 - **Application test**: does login, video or upload work, not just the page (headless browser via OpenWPM).
 - **Hop-by-hop probes** (Scapy, TTL-limited packets) to find which router drops a port.
-- **A location × medium summary** across all runs, so students can look up what works where.
 
 ## Limitations
 

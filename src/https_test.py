@@ -24,6 +24,9 @@ Classifications:
     TLS_RESET     - Connection closed or reset during the handshake.
     TLS_TIMEOUT / TLS_FAIL
     NO_RESPONSE   - TLS worked, but no HTTP data came back (reset, timeout or empty).
+    LOCAL_NO_CA   - This computer's Python has no trusted certificates at all, so
+                    nothing can be verified (a local setup problem, not the network).
+                    Fix: pip install certifi.
     NO_IP         - No IP to test (none in config and system DNS failed).
     INVALID_INPUT - Empty domain.
 
@@ -48,9 +51,11 @@ read the issuer/subject of certificates that fail verification. Without it,
 issuer/subject are only filled for trusted certificates.
 """
 
+import os
 import re
 import socket
 import ssl
+import sys
 import time
 
 try:
@@ -85,6 +90,53 @@ UNTRUSTED_HINTS = (
     "self-signed",
     "self signed",
 )
+
+
+# Trusted certificates (CA store), the same on every OS
+#
+# Windows and most Linux/macOS Pythons trust the system's certificates. The
+# Python installer from python.org on macOS does not (until "Install
+# Certificates.command" is run), and then EVERY site would look intercepted.
+# So: use the system store if there is one, otherwise the certifi package,
+# and if neither exists, report LOCAL_NO_CA instead of blaming the network.
+
+def _system_has_cas():
+    if sys.platform == "win32":
+        return True                      # Python loads the Windows store itself
+    paths = ssl.get_default_verify_paths()
+    if paths.cafile and os.path.isfile(paths.cafile):
+        return True
+    if paths.capath and os.path.isdir(paths.capath):
+        try:
+            return any(os.scandir(paths.capath))
+        except OSError:
+            return False
+    return False
+
+
+def _find_ca_source():
+    if _system_has_cas():
+        return "system", None
+    try:
+        import certifi
+        return "certifi", certifi.where()
+    except ImportError:
+        return "missing", None
+
+
+CA_SOURCE, _CA_FILE = _find_ca_source()
+
+
+def ca_store_status():
+    """'system', 'certifi' or 'missing'. main.py warns when it's missing."""
+    return CA_SOURCE
+
+
+def _new_context():
+    context = ssl.create_default_context()
+    if _CA_FILE:
+        context.load_verify_locations(cafile=_CA_FILE)
+    return context
 
 
 # Helpers
@@ -182,7 +234,7 @@ def _attempt(domain, ip, verify, connect_timeout, read_timeout):
         r["tcp_ms"] = _ms(start)
 
         # Stage 2: TLS
-        context = ssl.create_default_context()
+        context = _new_context()
         if not verify:
             context.check_hostname = False
             context.verify_mode = ssl.CERT_NONE
@@ -283,6 +335,11 @@ def run_https_test(domain, ip, connect_timeout=CONNECT_TIMEOUT, read_timeout=REA
             classification = "CERT_ERROR"
         message = attempt["error_message"]
 
+    elif cert_verified is False and CA_SOURCE == "missing":
+        classification = "LOCAL_NO_CA"
+        message = ("This computer has no trusted certificates for Python, so no site can be "
+                   "verified. Run: pip install certifi")
+
     elif cert_verified is False:
         untrusted = any(h in (verify_error or "").lower() for h in UNTRUSTED_HINTS)
         classification = "INTERCEPTED" if untrusted else "CERT_ERROR"
@@ -307,7 +364,7 @@ def run_https_test(domain, ip, connect_timeout=CONNECT_TIMEOUT, read_timeout=REA
         "classification": classification,
         "message": message,
         "stage_failed": (
-            "tls" if classification in ("INTERCEPTED", "CERT_ERROR")
+            "tls" if classification in ("INTERCEPTED", "CERT_ERROR", "LOCAL_NO_CA")
             else "http" if classification == "HTTP_ERROR"
             else attempt["stage_failed"]
         ),

@@ -13,6 +13,14 @@ Classifications:
     SPOOFED  - ISP DNS returns a non-public IPv4 address,
                while public DNS returns a usable public IPv4 address.
     FAILURE  - No resolver returns a usable public IPv4 address.
+    NO_SYSTEM_DNS - This computer has no DNS settings Python can read (seen on
+               some Linux setups without /etc/resolv.conf). The network's own
+               resolver could not be tested; public DNS was used instead.
+               A local setup problem, not a network block.
+
+Works on Windows (reads the DNS servers from the registry), macOS and Linux
+(read from /etc/resolv.conf). On Linux with systemd-resolved, the "ISP" resolver
+is the local stub 127.0.0.53, which forwards to the network's DNS.
 
 The selected IP:
     - ISP DNS IP when classification is OK.
@@ -40,6 +48,7 @@ run_dns_test(domain) does the actual work and returns the detailed dictionary.
 """
 
 import ipaddress
+import platform
 import time
 
 import dns.exception
@@ -55,6 +64,42 @@ DNS_RESOLVERS = [
 
 DNS_TIMEOUT = 3.0
 DNS_LIFETIME = 5.0
+
+
+# Can Python read this computer's own DNS settings?
+
+def system_dns_fix_hint():
+    """What to check when the computer's DNS settings can't be read, per OS."""
+    system = platform.system()
+    if system == "Linux":
+        return ("Check that /etc/resolv.conf exists and has a 'nameserver' line "
+                "(run: cat /etc/resolv.conf). If it is missing, reconnect to the network; "
+                "on systems with systemd-resolved, 'resolvectl status' shows the DNS servers in use.")
+    if system == "Darwin":
+        return ("macOS writes /etc/resolv.conf when you connect to a network. "
+                "Turn WiFi off and on (or replug Ethernet), then run again. "
+                "'scutil --dns' shows the DNS servers macOS is using.")
+    if system == "Windows":
+        return ("Reconnect to the network, then check that 'ipconfig /all' lists 'DNS Servers' "
+                "for the adapter you are testing.")
+    return ("This system keeps its DNS settings somewhere Python's DNS library cannot read. "
+            "Run the tool on Windows, macOS or Linux to test the network's own DNS.")
+
+
+def system_dns_status():
+    """
+    (True, servers) if the system DNS settings can be read,
+    (False, hint) if not. main.py calls this once at the start of a run.
+    """
+    try:
+        servers = dns.resolver.Resolver(configure=True).nameservers
+    except dns.resolver.NoResolverConfiguration:
+        return False, system_dns_fix_hint()
+    except Exception as exc:
+        return False, f"{type(exc).__name__}: {exc}. " + system_dns_fix_hint()
+    if not servers:
+        return False, system_dns_fix_hint()
+    return True, [str(x) for x in servers]
 
 
 # IP validation
@@ -130,6 +175,11 @@ def query_dns(domain, resolver_name, nameserver):
     except dns.resolver.NXDOMAIN:
         status = "NXDOMAIN"
         error = "Domain does not exist according to this resolver"
+
+    except dns.resolver.NoResolverConfiguration:
+        status = "NO_SYSTEM_DNS"
+        error = ("No system DNS configuration found on this computer. "
+                 + system_dns_fix_hint())
 
     except dns.resolver.NoAnswer:
         status = "NO_RECORDS"
@@ -227,6 +277,12 @@ def run_dns_test(domain):
         classification = "OK"
         selected_ip = isp_usable_addresses[0]
         selected_resolver = "ISP"
+
+    elif isp_result["status"] == "NO_SYSTEM_DNS" and public_selected_ip is not None:
+        # The network resolver was never asked, so this says nothing about blocking.
+        classification = "NO_SYSTEM_DNS"
+        selected_ip = public_selected_ip
+        selected_resolver = public_selected_resolver
 
     elif public_selected_ip is None:
         classification = "FAILURE"

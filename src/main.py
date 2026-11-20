@@ -21,8 +21,13 @@ If --location / --medium are left out, it asks for them.
 Each run writes a NEW file, results/results_<location>_<medium>_<time>.csv
 (the results folder is created next to this script), unless --output is given.
 Every row also records when and where it was taken (timestamp_utc, location,
-medium, ssid, public_ip), so runs can be compared with compare_results.py.
+medium, ssid, public_ip), so runs can be compared with compare_results.py and
+turned into tables with make_tables.py.
 """
+import sys
+if sys.version_info < (3, 9):
+    sys.exit("This tool needs Python 3.9 or newer.")
+
 import argparse
 import csv
 import datetime as dt
@@ -30,7 +35,6 @@ import json
 import platform
 import re
 import subprocess
-import sys
 import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
@@ -86,7 +90,7 @@ def public_ip():
     """The address websites see this network as (after NAT). 'unavailable' if unknown."""
     for url in ("https://api.ipify.org", "https://ifconfig.me/ip"):
         try:
-            with urllib.request.urlopen(url, timeout=6) as r:
+            with urllib.request.urlopen(url, timeout=6, context=https_test._new_context()) as r:
                 ip = r.read().decode().strip()
             if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", ip):
                 return ip
@@ -95,24 +99,50 @@ def public_ip():
     return "unavailable"
 
 
-def wifi_ssid():
-    """Best effort WiFi network name. Blank on Ethernet or if the OS won't say."""
-    system = platform.system()
+def _cmd(args):
+    """Run a command and return its output, or '' if it is missing or fails."""
     try:
-        if system == "Windows":
-            out = subprocess.run(["netsh", "wlan", "show", "interfaces"],
-                                 capture_output=True, text=True, timeout=5).stdout
-            m = re.search(r"^\s*SSID\s*:\s*(.+)$", out, re.M)
-            return m.group(1).strip() if m else ""
-        if system == "Linux":
-            out = subprocess.run(["iwgetid", "-r"], capture_output=True, text=True, timeout=5).stdout
-            return out.strip()
-        if system == "Darwin":
-            out = subprocess.run(["networksetup", "-getairportnetwork", "en0"],
-                                 capture_output=True, text=True, timeout=5).stdout
-            return out.split(":", 1)[1].strip() if ":" in out else ""
-    except Exception:
-        pass
+        out = subprocess.run(args, capture_output=True, text=True, errors="replace", timeout=5)
+        return out.stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def wifi_ssid():
+    """
+    Best effort WiFi network name. Blank on Ethernet, or if the OS won't say.
+    Windows: netsh. Linux: nmcli, then iwgetid, then iw. macOS: networksetup,
+    then ipconfig getsummary (newer macOS versions may hide the name unless
+    the terminal has Location permission; the run still works without it).
+    """
+    system = platform.system()
+    if system == "Windows":
+        m = re.search(r"^\s*SSID\s*:\s*(.+)$", _cmd(["netsh", "wlan", "show", "interfaces"]), re.M)
+        return m.group(1).strip() if m else ""
+
+    if system == "Linux":
+        for line in _cmd(["nmcli", "-t", "-f", "active,ssid", "dev", "wifi"]).splitlines():
+            if line.startswith("yes:"):
+                return line[4:].strip()
+        name = _cmd(["iwgetid", "-r"]).strip()
+        if name:
+            return name
+        m = re.search(r"^\s*ssid\s+(.+)$", _cmd(["iw", "dev"]), re.M)
+        return m.group(1).strip() if m else ""
+
+    if system == "Darwin":
+        # find the WiFi interface (usually en0, not always)
+        ports = _cmd(["networksetup", "-listallhardwareports"])
+        m = re.search(r"Hardware Port:\s*(?:Wi-Fi|AirPort)\s*\nDevice:\s*(\S+)", ports)
+        iface = m.group(1) if m else "en0"
+        out = _cmd(["networksetup", "-getairportnetwork", iface])
+        if ":" in out and "not associated" not in out.lower():
+            name = out.split(":", 1)[1].strip()
+            if name and name != "<redacted>":
+                return name
+        m = re.search(r"^\s*SSID\s*:\s*(.+)$", _cmd(["ipconfig", "getsummary", iface]), re.M)
+        if m and m.group(1).strip() != "<redacted>":
+            return m.group(1).strip()
     return ""
 
 
@@ -234,7 +264,8 @@ def read_sites(path):
         for r in rows[r_i + 1:]:
             if len(r) <= path_col or not r[path_col].strip():
                 continue
-            sub = (path.parent / r[path_col].strip()).resolve()
+            rel = r[path_col].strip().replace("\\", "/")   # Windows-style paths work everywhere
+            sub = (path.parent / rel).resolve()
             name = r[name_col].strip() if name_col is not None and len(r) > name_col else sub.stem
             if not sub.exists():
                 print(f"  warning: {sub} listed in {path.name} but not found, skipped")
@@ -331,6 +362,18 @@ def main(argv=None):
         results_dir = Path(__file__).with_name("results")
         results_dir.mkdir(exist_ok=True)
         output = str(results_dir / f"results_{loc_tag}_{medium}_{stamp}.csv")
+
+    dns_ok, dns_info = dns_test.system_dns_status()
+    if not dns_ok:
+        print("WARNING: Python can't read this computer's DNS settings, so the network's own DNS")
+        print("         can't be tested (DNS results will say NO_SYSTEM_DNS; the other tests still run")
+        print("         using Google and Cloudflare DNS).")
+        print(f"         To fix: {dns_info}\n")
+
+    if https_test.ca_store_status() == "missing":
+        print("WARNING: Python on this computer has no trusted certificates, so the HTTPS test")
+        print("         cannot check any site. Fix it with:  pip install certifi")
+        print("         (on macOS you can also run 'Install Certificates.command' from the Python folder)\n")
 
     print("Collecting network context...")
     context = {
