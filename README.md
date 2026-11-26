@@ -288,11 +288,6 @@ A Block hostel WiFi, compared with a home Jio WiFi baseline (one run each, Novem
 
 Results files contain your public IP, WiFi name, location and the time of the run. Keep them out of any public repository. If friends run the tool for you, tell them what it records.
 
-## Roadmap
-
-- **Server-verified port test** in `port_test.py` (`--port-target <server IP>`), so the Python tool and the server check work together.
-- **Hop-by-hop probes** (Scapy, TTL-limited packets) to find which router drops a port.
-
 ## Limitations
 
 - A run describes one connection at one moment. It shows where a connection fails, not who is responsible.
