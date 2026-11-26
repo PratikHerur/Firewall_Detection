@@ -1,11 +1,11 @@
 run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,51.78,1,2 answer(s)
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,49.62,1,2 answer(s)
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,11.46,1,seen from outside as port 61812
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,14.97,1,seen from outside as port 61809
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,time.google.com,216.239.35.0,123,NO_REPLY,,3,no reply after 3 tries
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,NO_REPLY,,3,no reply after 3 tries
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,pool.ntp.org,162.159.200.123,123,NO_REPLY,,3,no reply after 3 tries
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),www.google.com,142.251.156.119,443,NO_REPLY,,3,no reply after 3 tries
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.156.4,443,NO_REPLY,,3,no reply after 3 tries
-20261125-220300-CSlab-BPGC-NAB,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.26.14,443,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,51.78,1,2 answer(s)
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,49.62,1,2 answer(s)
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,11.46,1,seen from outside as port 61812
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,14.97,1,seen from outside as port 61809
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,time.google.com,216.239.35.0,123,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,NTP,Clock sync,pool.ntp.org,162.159.200.123,123,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),www.google.com,142.251.156.119,443,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.156.4,443,NO_REPLY,,3,no reply after 3 tries
+20261125-220300-CSLab-WiFi,2026-11-25T16:33:06Z,CS Lab,WiFi,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.26.14,443,NO_REPLY,,3,no reply after 3 tries
