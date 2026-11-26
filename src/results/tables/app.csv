@@ -1,0 +1,199 @@
+﻿site,category,differs_between_runs,A Hostel · Ethernet,A Hostel · WiFi,C Hostel · Ethernet,C Hostel · Hotspot,C Hostel · WiFi,CC Lab · Ethernet,CC Lab · WiFi,CS Lab · Ethernet,CS Lab · WiFi,D Hostel · Ethernet,D Hostel · WiFi,Library · WiFi
+drive.google.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+mega.io,Cloud Storage _ File Sharing,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (12 failed: fetch:12),not run,TIMEOUT,not run,LOADED,not run,not run,LOADED_WITH_FAILURES (12 failed: fetch:12)
+nextcloud.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+onedrive.live.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+photos.google.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+proton.me,Cloud Storage _ File Sharing,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,LOADED,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+tresorit.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: stylesheet:1),LOADED_WITH_FAILURES (1 failed: stylesheet:1),not run,LOADED_WITH_FAILURES (1 failed: stylesheet:1),not run,LOADED_WITH_FAILURES (1 failed: stylesheet:1),not run,not run,LOADED_WITH_FAILURES (1 failed: stylesheet:1)
+wetransfer.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.amazon.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.box.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.dropbox.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.filemail.com,Cloud Storage _ File Sharing,yes,not run,not run,not run,FAILED_ERR_CONNECTION_TIMED_OUT,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.icloud.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.idrive.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.mediafire.com,Cloud Storage _ File Sharing,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,LOADED,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.microsoft.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.pcloud.com,Cloud Storage _ File Sharing,yes,not run,not run,not run,TIMEOUT,LOADED,not run,LOADED,not run,TIMEOUT,not run,not run,LOADED
+www.sync.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1),LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,not run,LOADED_WITH_FAILURES (1 failed: script:1)
+www.transfernow.net,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.zoho.com,Cloud Storage _ File Sharing,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+chat.google.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+discord.com,Communication _ Messaging,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: image:1),LOADED_WITH_FAILURES (1 failed: image:1),not run,LOADED_WITH_FAILURES (1 failed: image:1),not run,LOADED_WITH_FAILURES (1 failed: image:1),not run,not run,LOADED_WITH_FAILURES (1 failed: image:1)
+element.io,Communication _ Messaging,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1),LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,not run,LOADED_WITH_FAILURES (1 failed: script:1)
+line.me,Communication _ Messaging,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED_WITH_FAILURES (4 failed: image:4),not run,LOADED,not run,not run,LOADED
+mattermost.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+meet.google.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+meet.jit.si,Communication _ Messaging,,not run,not run,not run,LOADED_WITH_FAILURES (6 failed: image:6),LOADED_WITH_FAILURES (6 failed: image:6),not run,LOADED_WITH_FAILURES (6 failed: image:6),not run,LOADED_WITH_FAILURES (6 failed: image:6),not run,not run,LOADED_WITH_FAILURES (6 failed: image:6)
+signal.org,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+slack.com,Communication _ Messaging,yes,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: xhr:1),LOADED,not run,TIMEOUT,not run,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,not run,LOADED_WITH_FAILURES (1 failed: xhr:1)
+teams.microsoft.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+web.telegram.org,Communication _ Messaging,yes,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1),LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+web.whatsapp.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+whereby.com,Communication _ Messaging,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,TIMEOUT
+www.messenger.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.rocket.chat,Communication _ Messaging,yes,not run,not run,not run,TIMEOUT,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.viber.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.webex.com,Communication _ Messaging,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.wechat.com,Communication _ Messaging,yes,not run,not run,not run,FAILED_ERR_CONNECTION_TIMED_OUT,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+zoom.us,Communication _ Messaging,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1),LOADED_WITH_FAILURES (2 failed: script:1;fetch:1),not run,LOADED_WITH_FAILURES (2 failed: script:1;fetch:1),not run,LOADED_WITH_FAILURES (2 failed: script:1;fetch:1),not run,not run,LOADED_WITH_FAILURES (2 failed: script:1;fetch:1)
+zulip.com,Communication _ Messaging,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+bitbucket.org,Developer _ Code Hosting,,not run,not run,not run,LOADED_WITH_FAILURES (3 failed: fetch:2;xhr:1),LOADED_WITH_FAILURES (5 failed: fetch:2;image:2;xhr:1),not run,LOADED_WITH_FAILURES (5 failed: fetch:2;image:2;xhr:1),not run,LOADED_WITH_FAILURES (5 failed: fetch:2;image:2;xhr:1),not run,not run,LOADED_WITH_FAILURES (5 failed: fetch:2;image:2;xhr:1)
+central.sonatype.com,Developer _ Code Hosting,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,not run,LOADED_WITH_FAILURES (1 failed: fetch:1)
+codeforces.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+codepen.io,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+developer.mozilla.org,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+github.com,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+gitlab.com,Developer _ Code Hosting,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,not run,LOADED_WITH_FAILURES (1 failed: fetch:1)
+hub.docker.com,Developer _ Code Hosting,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,TIMEOUT,not run,not run,LOADED
+huggingface.co,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+leetcode.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+pypi.org,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+replit.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+sourceforge.net,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+stackoverflow.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.geeksforgeeks.org,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.hackerrank.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.kaggle.com,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.npmjs.com,Developer _ Code Hosting,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.nuget.org,Developer _ Code Hosting,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.w3schools.com,Developer _ Code Hosting,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED_WITH_FAILURES (13 failed: document:10;image:3),not run,LOADED,not run,not run,LOADED
+blinkit.com,E-commerce _ Shopping,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.1mg.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.ajio.com,E-commerce _ Shopping,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.amazon.in,E-commerce _ Shopping,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (2 failed: image:2),not run,LOADED,not run,LOADED_WITH_FAILURES (2 failed: image:2),not run,not run,LOADED
+www.apple.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.bigbasket.com,E-commerce _ Shopping,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.croma.com,E-commerce _ Shopping,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.decathlon.in,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.flipkart.com,E-commerce _ Shopping,,not run,not run,not run,LOADED_WITH_FAILURES (15 failed: fetch:15),LOADED_WITH_FAILURES (15 failed: fetch:15),not run,LOADED_WITH_FAILURES (16 failed: fetch:15;xhr:1),not run,LOADED_WITH_FAILURES (15 failed: fetch:15),not run,not run,LOADED_WITH_FAILURES (15 failed: fetch:15)
+www.ikea.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.indiamart.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.meesho.com,E-commerce _ Shopping,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.myntra.com,E-commerce _ Shopping,,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR
+www.nykaa.com,E-commerce _ Shopping,,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR
+www.reliancedigital.in,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.samsung.com,E-commerce _ Shopping,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,LOADED,not run,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,not run,LOADED_WITH_FAILURES (1 failed: xhr:1)
+www.shopclues.com,E-commerce _ Shopping,yes,not run,not run,not run,LOADED_WITH_FAILURES (3 failed: script:2;image:1),TIMEOUT,not run,TIMEOUT,not run,TIMEOUT,not run,not run,TIMEOUT
+www.snapdeal.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.tataneu.com,E-commerce _ Shopping,,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR
+www.zepto.com,E-commerce _ Shopping,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+archive.org,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+arxiv.org,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+ieeexplore.ieee.org,Educational,,not run,not run,not run,HTTP_ERROR_418,HTTP_ERROR_418,not run,HTTP_ERROR_418,not run,HTTP_ERROR_418,not run,not run,HTTP_ERROR_418
+unacademy.com,Educational,,not run,not run,not run,LOADED_WITH_FAILURES (2 failed: fetch:2),LOADED_WITH_FAILURES (2 failed: fetch:2),not run,LOADED_WITH_FAILURES (3 failed: fetch:3),not run,LOADED_WITH_FAILURES (2 failed: fetch:2),not run,not run,LOADED_WITH_FAILURES (5 failed: fetch:5)
+www.academia.edu,Educational,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.coursera.org,Educational,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (4 failed: image:4),not run,LOADED_WITH_FAILURES (4 failed: image:4),not run,LOADED_WITH_FAILURES (4 failed: image:4),not run,not run,LOADED_WITH_FAILURES (4 failed: image:4)
+www.edx.org,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.gutenberg.org,Educational,,not run,not run,not run,HTTP_ERROR_503,HTTP_ERROR_503,not run,HTTP_ERROR_503,not run,HTTP_ERROR_503,not run,not run,HTTP_ERROR_503
+www.jstor.org,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.khanacademy.org,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.researchgate.net,Educational,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.skillshare.com,Educational,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.ssrn.com,Educational,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.udemy.com,Educational,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.upgrad.com,Educational,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+battle.net,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+boardgamearena.com,Gaming,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (9 failed: script:4;stylesheet:3;image:2),not run,LOADED_WITH_FAILURES (9 failed: script:4;stylesheet:3;image:2),not run,LOADED_WITH_FAILURES (9 failed: script:4;stylesheet:3;image:2),not run,not run,LOADED_WITH_FAILURES (9 failed: script:4;stylesheet:3;image:2)
+liquipedia.net,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+poki.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+store.steampowered.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.chess.com,Gaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.crazygames.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.ea.com,Gaming,,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR
+www.epicgames.com,Gaming,yes,not run,not run,not run,HTTP_ERROR_403,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.hltv.org,Gaming,yes,not run,not run,not run,HTTP_ERROR_403,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.ign.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CONNECTION_RESET,not run,FAILED_ERR_CONNECTION_RESET,not run,FAILED_ERR_CONNECTION_RESET,not run,not run,FAILED_ERR_CONNECTION_RESET
+www.minecraft.net,Gaming,yes,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.nexusmods.com,Gaming,yes,not run,not run,not run,HTTP_ERROR_403,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.nintendo.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.playstation.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.riotgames.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.roblox.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.ubisoft.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+www.xbox.com,Gaming,yes,not run,not run,not run,LOADED,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,FAILED_ERR_CERT_AUTHORITY_INVALID,not run,not run,FAILED_ERR_CERT_AUTHORITY_INVALID
+apna.co,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+in.indeed.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+internshala.com,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+joinsuperset.com,Job Sites,yes,not run,not run,not run,LOADED,LOADED,not run,TIMEOUT,not run,LOADED,not run,not run,LOADED
+my.greenhouse.io,Job Sites,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED,not run,not run,LOADED
+unstop.com,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+wellfound.com,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.fiverr.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.flexjobs.com,Job Sites,,not run,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR,not run,not run,FAILED_ERR_HTTP2_PROTOCOL_ERROR
+www.foundit.in,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.glassdoor.co.in,Job Sites,,not run,not run,not run,HTTP_ERROR_401,HTTP_ERROR_401,not run,HTTP_ERROR_401,not run,HTTP_ERROR_401,not run,not run,HTTP_ERROR_401
+www.hirist.tech,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.jobscan.co,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.monster.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.naukri.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.ncs.gov.in,Job Sites,yes,not run,not run,not run,LOADED,LOADED,not run,TIMEOUT,not run,LOADED,not run,not run,LOADED
+www.shine.com,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.simplyhired.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.timesjobs.com,Job Sites,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.upwork.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.ziprecruiter.com,Job Sites,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+economictimes.indiatimes.com,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+indianexpress.com,News Media,,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),LOADED_WITH_FAILURES (2 failed: fetch:1;image:1),not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED_WITH_FAILURES (3 failed: image:2;fetch:1),not run,not run,LOADED_WITH_FAILURES (4 failed: fetch:2;image:2)
+sports.ndtv.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+thewire.in,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+timesofindia.indiatimes.com,News Media,,not run,not run,not run,LOADED_WITH_FAILURES (7 failed: fetch:3;image:3;document:1),LOADED_WITH_FAILURES (5 failed: fetch:3;image:2),not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED_WITH_FAILURES (7 failed: image:4;fetch:3),not run,not run,LOADED_WITH_FAILURES (4 failed: fetch:3;image:1)
+www.abplive.com,News Media,yes,not run,not run,not run,LOADED,LOADED,not run,TIMEOUT,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,not run,LOADED
+www.aljazeera.com,News Media,yes,not run,not run,not run,TIMEOUT,LOADED_WITH_FAILURES (1 failed: image:1),not run,LOADED_WITH_FAILURES (3 failed: image:3),not run,TIMEOUT,not run,not run,TIMEOUT
+www.bbc.com,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.bloomberg.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.business-standard.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.cricbuzz.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.deccanherald.com,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.espncricinfo.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.filmfare.com,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.firstpost.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.hindustantimes.com,News Media,,not run,not run,not run,TIMEOUT,TIMEOUT,not run,TIMEOUT,not run,TIMEOUT,not run,not run,TIMEOUT
+www.indiatoday.in,News Media,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,TIMEOUT,not run,not run,LOADED
+www.livemint.com,News Media,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED_WITH_FAILURES (2 failed: image:1;fetch:1),not run,not run,LOADED_WITH_FAILURES (1 failed: image:1)
+www.moneycontrol.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.ndtv.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.news18.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.nytimes.com,News Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.pinkvilla.com,News Media,yes,not run,not run,not run,LOADED_WITH_FAILURES (3 failed: image:2;script:1),LOADED,not run,LOADED_WITH_FAILURES (1 failed: image:1),not run,LOADED,not run,not run,LOADED_WITH_FAILURES (1 failed: image:1)
+www.sportskeeda.com,News Media,yes,not run,not run,not run,LOADED_WITH_FAILURES (6 failed: script:5;fetch:1),LOADED_WITH_FAILURES (7 failed: script:5;fetch:2),not run,TIMEOUT,not run,LOADED_WITH_FAILURES (6 failed: script:5;fetch:1),not run,not run,LOADED_WITH_FAILURES (6 failed: script:4;fetch:2)
+www.thehindu.com,News Media,yes,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: image:1),LOADED_WITH_FAILURES (3 failed: image:2;fetch:1),not run,TIMEOUT,not run,LOADED_WITH_FAILURES (4 failed: image:3;fetch:1),not run,not run,LOADED
+zeenews.india.com,News Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+bereal.com,Social Media,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED_WITH_FAILURES (1 failed: script:1),not run,LOADED,not run,not run,LOADED
+medium.com,Social Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+substack.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+telegram.org,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.clubhouse.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.facebook.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.instagram.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.linkedin.com,Social Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.pinterest.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.quora.com,Social Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.reddit.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.snapchat.com,Social Media,yes,not run,not run,not run,LOADED_WITH_FAILURES (2 failed: image:1;fetch:1),LOADED_WITH_FAILURES (2 failed: image:1;fetch:1),not run,LOADED_WITH_FAILURES (2 failed: image:1;fetch:1),not run,LOADED_WITH_FAILURES (2 failed: image:1;fetch:1),not run,not run,HTTP_ERROR_503
+www.threads.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.tiktok.com,Social Media,yes,not run,not run,not run,FAILED_ERR_CONNECTION_TIMED_OUT,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,LOADED,not run,not run,LOADED_WITH_FAILURES (3 failed: xhr:3)
+www.tumblr.com,Social Media,yes,not run,not run,not run,LOADED_WITH_FAILURES (2 failed: image:2),LOADED,not run,LOADED_WITH_FAILURES (1 failed: image:1),not run,LOADED,not run,not run,LOADED
+www.twitch.tv,Social Media,yes,not run,not run,not run,TIMEOUT,LOADED_WITH_FAILURES (1 failed: document:1),not run,LOADED_WITH_FAILURES (1 failed: document:1),not run,LOADED,not run,not run,LOADED_WITH_FAILURES (3 failed: image:2;document:1)
+www.whatsapp.com,Social Media,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+x.com,Social Media,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+lionsgateplay.com,Video Streaming,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,LOADED_WITH_FAILURES (1 failed: fetch:1),not run,not run,LOADED_WITH_FAILURES (2 failed: fetch:2)
+tv.apple.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+vimeo.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.aha.video,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.airtelxstream.in,Video Streaming,yes,not run,not run,not run,LOADED,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,LOADED_WITH_FAILURES (1 failed: xhr:1),not run,not run,LOADED
+www.crunchyroll.com,Video Streaming,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.dailymotion.com,Video Streaming,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED_WITH_FAILURES (1 failed: stylesheet:1)
+www.hoichoi.tv,Video Streaming,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.hotstar.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.jiosaavn.com,Video Streaming,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403
+www.manoramamax.com,Video Streaming,yes,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1)
+www.mxplayer.in,Video Streaming,yes,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: fetch:1),LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.netflix.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.primevideo.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.sonyliv.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.spotify.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.sunnxt.com,Video Streaming,yes,not run,not run,not run,LOADED_WITH_FAILURES (1 failed: script:1),LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.youtube.com,Video Streaming,,not run,not run,not run,LOADED,LOADED,not run,LOADED,not run,LOADED,not run,not run,LOADED
+www.zee5.com,Video Streaming,,not run,not run,not run,HTTP_ERROR_403,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,HTTP_ERROR_403,not run,not run,HTTP_ERROR_403

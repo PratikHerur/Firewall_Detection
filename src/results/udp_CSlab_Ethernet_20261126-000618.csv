@@ -1,11 +1,11 @@
 run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,11.43,1,2 answer(s)
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,12.67,1,2 answer(s)
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,35.95,1,seen from outside as port 54739
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,35.93,1,seen from outside as port 54740
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,NTP,Clock sync,time.google.com,216.239.35.4,123,OK,82.98,1,stratum 1
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,38.91,1,stratum 3
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,NTP,Clock sync,pool.ntp.org,162.159.200.123,123,OK,33.15,1,stratum 3
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,QUIC,Fast web (HTTP/3),www.google.com,142.251.152.119,443,OK,36.2,1,supports QUIC v1
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.153.4,443,OK,33.22,1,supports QUIC v1
-20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS lab,Ethernet,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.27.14,443,OK,33.88,1,supports QUIC v1
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,11.43,1,2 answer(s)
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,12.67,1,2 answer(s)
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,35.95,1,seen from outside as port 54739
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,35.93,1,seen from outside as port 54740
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,NTP,Clock sync,time.google.com,216.239.35.4,123,OK,82.98,1,stratum 1
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,38.91,1,stratum 3
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,NTP,Clock sync,pool.ntp.org,162.159.200.123,123,OK,33.15,1,stratum 3
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,QUIC,Fast web (HTTP/3),www.google.com,142.251.152.119,443,OK,36.2,1,supports QUIC v1
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.153.4,443,OK,33.22,1,supports QUIC v1
+20261126-000618-CSlab-Ethernet,2026-11-25T18:36:19Z,CS Lab,Ethernet,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.27.14,443,OK,33.88,1,supports QUIC v1

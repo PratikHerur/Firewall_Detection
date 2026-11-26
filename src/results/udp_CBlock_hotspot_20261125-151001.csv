@@ -1,11 +1,11 @@
 run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,90.43,1,2 answer(s)
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,73.49,1,2 answer(s)
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,65.99,1,seen from outside as port 40728
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,68.78,1,seen from outside as port 39548
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,NTP,Clock sync,time.google.com,216.239.35.4,123,OK,118.41,1,stratum 1
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,83.18,1,stratum 3
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,NTP,Clock sync,pool.ntp.org,162.159.200.1,123,OK,68.99,1,stratum 3
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,QUIC,Fast web (HTTP/3),www.google.com,142.251.156.119,443,OK,75.64,1,supports QUIC v1
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.153.4,443,OK,76.0,1,supports QUIC v1
-20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Block,hotspot,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.26.14,443,NO_REPLY,,3,no reply after 3 tries
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,90.43,1,2 answer(s)
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,73.49,1,2 answer(s)
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,65.99,1,seen from outside as port 40728
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,68.78,1,seen from outside as port 39548
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,NTP,Clock sync,time.google.com,216.239.35.4,123,OK,118.41,1,stratum 1
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,83.18,1,stratum 3
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,NTP,Clock sync,pool.ntp.org,162.159.200.1,123,OK,68.99,1,stratum 3
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,QUIC,Fast web (HTTP/3),www.google.com,142.251.156.119,443,OK,75.64,1,supports QUIC v1
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.153.4,443,OK,76.0,1,supports QUIC v1
+20261125-151001-CBlock-hotspot,2026-11-25T09:40:08Z,C Hostel,Hotspot,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.26.14,443,NO_REPLY,,3,no reply after 3 tries

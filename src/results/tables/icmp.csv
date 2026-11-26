@@ -1,0 +1,199 @@
+﻿site,category,differs_between_runs,A Hostel · Ethernet,A Hostel · WiFi,C Hostel · Ethernet,C Hostel · Hotspot,C Hostel · WiFi,CC Lab · Ethernet,CC Lab · WiFi,CS Lab · Ethernet,CS Lab · WiFi,D Hostel · Ethernet,D Hostel · WiFi,Library · WiFi
+drive.google.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (82 ms),no,no,no,no,no,no,no,no
+mega.io,Cloud Storage _ File Sharing,yes,no,no,no,yes (405 ms),no,no,no,no,no,no,no,no
+nextcloud.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (304 ms),no,no,no,no,no,no,no,no
+onedrive.live.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (73 ms),no,no,no,no,no,no,no,no
+photos.google.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (183 ms),no,no,no,no,no,no,no,no
+proton.me,Cloud Storage _ File Sharing,yes,no,no,no,yes (303 ms),no,no,no,no,no,no,no,no
+tresorit.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+wetransfer.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (96 ms),no,no,no,no,no,no,no,no
+www.amazon.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (97 ms),no,no,no,no,no,no,no,no
+www.box.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.dropbox.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (112 ms),no,no,no,no,no,no,no,no
+www.filemail.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.icloud.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (91 ms),no,no,no,no,no,no,no,no
+www.idrive.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.mediafire.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (97 ms),no,no,no,no,no,no,no,no
+www.microsoft.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (87 ms),no,no,no,no,no,no,no,no
+www.pcloud.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (295 ms),no,no,no,no,no,no,no,no
+www.sync.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.transfernow.net,Cloud Storage _ File Sharing,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+www.zoho.com,Cloud Storage _ File Sharing,yes,no,no,no,yes (97 ms),no,no,no,no,no,no,no,no
+chat.google.com,Communication _ Messaging,yes,no,no,no,yes (89 ms),no,no,no,no,no,no,no,no
+discord.com,Communication _ Messaging,yes,no,no,no,yes (180 ms),no,no,no,no,no,no,no,no
+element.io,Communication _ Messaging,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+line.me,Communication _ Messaging,,no,no,no,no,no,no,no,no,no,no,no,no
+mattermost.com,Communication _ Messaging,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+meet.google.com,Communication _ Messaging,yes,no,no,no,yes (101 ms),no,no,no,no,no,no,no,no
+meet.jit.si,Communication _ Messaging,yes,no,no,no,yes (67 ms),no,no,no,no,no,no,no,no
+signal.org,Communication _ Messaging,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+slack.com,Communication _ Messaging,,no,no,no,no,no,no,no,no,no,no,no,no
+teams.microsoft.com,Communication _ Messaging,yes,no,no,no,yes (71 ms),no,no,no,no,no,no,no,no
+web.telegram.org,Communication _ Messaging,,no,no,no,no,no,no,no,no,no,no,no,no
+web.whatsapp.com,Communication _ Messaging,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+whereby.com,Communication _ Messaging,yes,no,no,no,yes (78 ms),no,no,no,no,no,no,no,no
+www.messenger.com,Communication _ Messaging,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.rocket.chat,Communication _ Messaging,yes,no,no,no,yes (113 ms),no,no,no,no,no,no,no,no
+www.viber.com,Communication _ Messaging,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+www.webex.com,Communication _ Messaging,yes,yes (11 ms),yes (29 ms),yes (11 ms),yes (109 ms),no,no,no,no,no,yes (10 ms),no,no
+www.wechat.com,Communication _ Messaging,yes,no,no,no,yes (128 ms),no,no,no,no,no,no,no,no
+zoom.us,Communication _ Messaging,yes,no,no,no,yes (76 ms),no,no,no,no,no,no,no,no
+zulip.com,Communication _ Messaging,,no,no,no,no,no,no,no,no,no,no,no,no
+bitbucket.org,Developer _ Code Hosting,,no,no,no,no,no,no,no,no,no,no,no,no
+central.sonatype.com,Developer _ Code Hosting,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+codeforces.com,Developer _ Code Hosting,yes,no,no,no,yes (96 ms),no,no,no,no,no,no,no,no
+codepen.io,Developer _ Code Hosting,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+developer.mozilla.org,Developer _ Code Hosting,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+github.com,Developer _ Code Hosting,yes,no,no,no,yes (98 ms),no,no,no,no,no,no,no,no
+gitlab.com,Developer _ Code Hosting,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+hub.docker.com,Developer _ Code Hosting,yes,no,no,no,yes (87 ms),no,no,no,no,no,no,no,no
+huggingface.co,Developer _ Code Hosting,yes,no,no,no,yes (101 ms),no,no,no,no,no,no,no,no
+leetcode.com,Developer _ Code Hosting,yes,no,no,no,yes (263 ms),no,no,no,no,no,no,no,no
+pypi.org,Developer _ Code Hosting,yes,no,no,no,yes (72 ms),no,no,no,no,no,no,no,no
+replit.com,Developer _ Code Hosting,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+sourceforge.net,Developer _ Code Hosting,yes,no,no,no,yes (112 ms),no,no,no,no,no,no,no,no
+stackoverflow.com,Developer _ Code Hosting,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+www.geeksforgeeks.org,Developer _ Code Hosting,yes,no,no,no,yes (92 ms),no,no,no,no,no,no,no,no
+www.hackerrank.com,Developer _ Code Hosting,yes,no,no,no,yes (104 ms),no,no,no,no,no,no,no,no
+www.kaggle.com,Developer _ Code Hosting,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.npmjs.com,Developer _ Code Hosting,yes,no,no,no,yes (73 ms),no,no,no,no,no,no,no,no
+www.nuget.org,Developer _ Code Hosting,yes,no,no,no,yes (369 ms),no,no,no,no,no,no,no,no
+www.w3schools.com,Developer _ Code Hosting,yes,no,no,no,yes (66 ms),no,no,no,no,no,no,no,no
+blinkit.com,E-commerce _ Shopping,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.1mg.com,E-commerce _ Shopping,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.ajio.com,E-commerce _ Shopping,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.amazon.in,E-commerce _ Shopping,yes,no,no,no,yes (92 ms),no,no,no,no,no,no,no,no
+www.apple.com,E-commerce _ Shopping,yes,no,no,no,yes (103 ms),no,no,no,no,no,no,no,no
+www.bigbasket.com,E-commerce _ Shopping,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+www.croma.com,E-commerce _ Shopping,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.decathlon.in,E-commerce _ Shopping,yes,no,no,no,yes (93 ms),no,no,no,no,no,no,no,no
+www.flipkart.com,E-commerce _ Shopping,yes,no,no,no,yes (112 ms),no,no,no,no,no,no,no,no
+www.ikea.com,E-commerce _ Shopping,yes,no,no,no,yes (93 ms),no,no,no,no,no,no,no,no
+www.indiamart.com,E-commerce _ Shopping,yes,no,no,no,yes (97 ms),no,no,no,no,no,no,no,no
+www.meesho.com,E-commerce _ Shopping,yes,no,no,no,yes (82 ms),no,no,no,no,no,no,no,no
+www.myntra.com,E-commerce _ Shopping,yes,no,no,no,yes (92 ms),no,no,no,no,no,no,no,no
+www.nykaa.com,E-commerce _ Shopping,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.reliancedigital.in,E-commerce _ Shopping,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.samsung.com,E-commerce _ Shopping,yes,no,no,no,yes (82 ms),no,no,no,no,no,no,no,no
+www.shopclues.com,E-commerce _ Shopping,,no,no,no,no,no,no,no,no,no,no,no,no
+www.snapdeal.com,E-commerce _ Shopping,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.tataneu.com,E-commerce _ Shopping,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.zepto.com,E-commerce _ Shopping,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+archive.org,Educational,yes,no,no,no,yes (333 ms),no,no,no,no,no,no,no,no
+arxiv.org,Educational,yes,no,no,no,yes (98 ms),no,no,no,no,no,no,no,no
+ieeexplore.ieee.org,Educational,yes,yes (12 ms),yes (12 ms),yes (11 ms),yes (89 ms),no,no,no,no,no,yes (10 ms),no,no
+unacademy.com,Educational,yes,yes (12 ms),yes (13 ms),yes (11 ms),yes (84 ms),no,no,no,no,no,yes (11 ms),no,no
+www.academia.edu,Educational,yes,no,no,no,yes (103 ms),no,no,no,no,no,no,no,no
+www.coursera.org,Educational,yes,yes (11 ms),yes (12 ms),yes (11 ms),yes (93 ms),no,no,no,no,no,yes (10 ms),no,no
+www.edx.org,Educational,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.gutenberg.org,Educational,yes,no,no,no,yes (424 ms),no,no,no,no,no,no,no,no
+www.jstor.org,Educational,yes,yes (23 ms),yes (20 ms),yes (12 ms),yes (75 ms),no,no,no,no,no,yes (21 ms),no,no
+www.khanacademy.org,Educational,yes,no,no,no,yes (68 ms),no,no,no,no,no,no,no,no
+www.researchgate.net,Educational,yes,no,no,no,yes (72 ms),no,no,no,no,no,no,no,no
+www.skillshare.com,Educational,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+www.ssrn.com,Educational,yes,no,no,no,yes (76 ms),no,no,no,no,no,no,no,no
+www.udemy.com,Educational,yes,no,no,no,yes (74 ms),no,no,no,no,no,no,no,no
+www.upgrad.com,Educational,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+battle.net,Gaming,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+boardgamearena.com,Gaming,,no,no,no,no,no,no,no,no,no,no,no,no
+liquipedia.net,Gaming,yes,no,no,no,yes (208 ms),no,no,no,no,no,no,no,no
+poki.com,Gaming,yes,no,no,no,yes (78 ms),no,no,no,no,no,no,no,no
+store.steampowered.com,Gaming,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+www.chess.com,Gaming,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+www.crazygames.com,Gaming,yes,no,no,no,yes (88 ms),no,no,no,no,no,no,no,no
+www.ea.com,Gaming,yes,no,no,no,yes (93 ms),no,no,no,no,no,no,no,no
+www.epicgames.com,Gaming,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.hltv.org,Gaming,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+www.ign.com,Gaming,yes,no,no,no,yes (73 ms),no,no,no,no,no,no,no,no
+www.minecraft.net,Gaming,yes,no,no,no,yes (87 ms),no,no,no,no,no,no,no,no
+www.nexusmods.com,Gaming,yes,no,no,no,yes (104 ms),no,no,no,no,no,no,no,no
+www.nintendo.com,Gaming,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+www.playstation.com,Gaming,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+www.riotgames.com,Gaming,yes,no,no,no,yes (88 ms),no,no,no,no,no,no,no,no
+www.roblox.com,Gaming,yes,no,no,no,yes (95 ms),no,no,no,no,no,no,no,no
+www.ubisoft.com,Gaming,yes,no,no,no,yes (264 ms),no,no,no,no,no,no,no,no
+www.xbox.com,Gaming,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+apna.co,Job Sites,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+in.indeed.com,Job Sites,yes,no,no,no,yes (89 ms),no,no,no,no,no,no,no,no
+internshala.com,Job Sites,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+joinsuperset.com,Job Sites,,no,no,no,no,no,no,no,no,no,no,no,no
+my.greenhouse.io,Job Sites,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+unstop.com,Job Sites,yes,no,no,no,yes (99 ms),no,no,no,no,no,no,no,no
+wellfound.com,Job Sites,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.fiverr.com,Job Sites,yes,no,no,no,yes (76 ms),no,no,no,no,no,no,no,no
+www.flexjobs.com,Job Sites,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.foundit.in,Job Sites,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.glassdoor.co.in,Job Sites,yes,no,no,no,yes (92 ms),no,no,no,no,no,no,no,no
+www.hirist.tech,Job Sites,,no,no,no,no,no,no,no,no,no,no,no,no
+www.jobscan.co,Job Sites,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+www.monster.com,Job Sites,yes,no,no,no,yes (88 ms),no,no,no,no,no,no,no,no
+www.naukri.com,Job Sites,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.ncs.gov.in,Job Sites,yes,no,no,no,yes (102 ms),no,no,no,no,no,no,no,no
+www.shine.com,Job Sites,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.simplyhired.com,Job Sites,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+www.timesjobs.com,Job Sites,yes,no,no,no,yes (113 ms),no,no,no,no,no,no,no,no
+www.upwork.com,Job Sites,yes,no,no,no,yes (73 ms),no,no,no,no,no,no,no,no
+www.ziprecruiter.com,Job Sites,yes,no,no,no,yes (85 ms),no,no,no,no,no,no,no,no
+economictimes.indiatimes.com,News Media,yes,no,no,no,yes (102 ms),no,no,no,no,no,no,no,no
+indianexpress.com,News Media,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+sports.ndtv.com,News Media,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+thewire.in,News Media,yes,no,no,no,yes (286 ms),no,no,no,no,no,no,no,no
+timesofindia.indiatimes.com,News Media,yes,no,no,no,yes (74 ms),no,no,no,no,no,no,no,no
+www.abplive.com,News Media,yes,no,no,no,yes (72 ms),no,no,no,no,no,no,no,no
+www.aljazeera.com,News Media,yes,no,no,no,yes (91 ms),no,no,no,no,no,no,no,no
+www.bbc.com,News Media,yes,no,no,no,yes (75 ms),no,no,no,no,no,no,no,no
+www.bloomberg.com,News Media,yes,no,no,no,yes (67 ms),no,no,no,no,no,no,no,no
+www.business-standard.com,News Media,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+www.cricbuzz.com,News Media,yes,no,no,no,yes (72 ms),no,no,no,no,no,no,no,no
+www.deccanherald.com,News Media,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.espncricinfo.com,News Media,yes,no,no,no,yes (86 ms),no,no,no,no,no,no,no,no
+www.filmfare.com,News Media,yes,no,no,no,yes (69 ms),no,no,no,no,no,no,no,no
+www.firstpost.com,News Media,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.hindustantimes.com,News Media,yes,no,no,no,yes (92 ms),no,no,no,no,no,no,no,no
+www.indiatoday.in,News Media,yes,no,no,no,yes (82 ms),no,no,no,no,no,no,no,no
+www.livemint.com,News Media,yes,no,no,no,yes (105 ms),no,no,no,no,no,no,no,no
+www.moneycontrol.com,News Media,yes,no,no,no,yes (98 ms),no,no,no,no,no,no,no,no
+www.ndtv.com,News Media,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+www.news18.com,News Media,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.nytimes.com,News Media,yes,no,no,no,yes (95 ms),no,no,no,no,no,no,no,no
+www.pinkvilla.com,News Media,yes,no,no,no,yes (106 ms),no,no,no,no,no,no,no,no
+www.sportskeeda.com,News Media,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.thehindu.com,News Media,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+zeenews.india.com,News Media,yes,no,no,no,yes (102 ms),no,no,no,no,no,no,no,no
+bereal.com,Social Media,yes,no,no,no,yes (70 ms),no,no,no,no,no,no,no,no
+medium.com,Social Media,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+substack.com,Social Media,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+telegram.org,Social Media,,no,no,no,no,no,no,no,no,no,no,no,no
+www.clubhouse.com,Social Media,yes,no,no,no,yes (69 ms),no,no,no,no,no,no,no,no
+www.facebook.com,Social Media,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.instagram.com,Social Media,yes,no,no,no,yes (91 ms),no,no,no,no,no,no,no,no
+www.linkedin.com,Social Media,yes,no,no,no,yes (89 ms),no,no,no,no,no,no,no,no
+www.pinterest.com,Social Media,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+www.quora.com,Social Media,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.reddit.com,Social Media,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+www.snapchat.com,Social Media,yes,no,no,no,yes (81 ms),no,no,no,no,no,no,no,no
+www.threads.com,Social Media,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.tiktok.com,Social Media,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+www.tumblr.com,Social Media,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.twitch.tv,Social Media,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+www.whatsapp.com,Social Media,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+x.com,Social Media,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+lionsgateplay.com,Video Streaming,yes,no,no,no,yes (98 ms),no,no,no,no,no,no,no,no
+tv.apple.com,Video Streaming,yes,no,no,no,yes (87 ms),no,no,no,no,no,no,no,no
+vimeo.com,Video Streaming,yes,no,no,no,yes (80 ms),no,no,no,no,no,no,no,no
+www.aha.video,Video Streaming,,no,no,no,no,no,no,no,no,no,no,no,no
+www.airtelxstream.in,Video Streaming,,no,no,no,no,no,no,no,no,no,no,no,no
+www.crunchyroll.com,Video Streaming,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+www.dailymotion.com,Video Streaming,yes,no,no,no,yes (84 ms),no,no,no,no,no,no,no,no
+www.hoichoi.tv,Video Streaming,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no
+www.hotstar.com,Video Streaming,yes,no,no,no,yes (95 ms),no,no,no,no,no,no,no,no
+www.jiosaavn.com,Video Streaming,yes,no,no,no,yes (79 ms),no,no,no,no,no,no,no,no
+www.manoramamax.com,Video Streaming,,no,no,no,no,no,no,no,no,no,no,no,no
+www.mxplayer.in,Video Streaming,yes,no,no,no,yes (90 ms),no,no,no,no,no,no,no,no
+www.netflix.com,Video Streaming,yes,no,no,no,yes (91 ms),no,no,no,no,no,no,no,no
+www.primevideo.com,Video Streaming,yes,no,no,no,yes (77 ms),no,no,no,no,no,no,no,no
+www.sonyliv.com,Video Streaming,yes,no,no,no,yes (100 ms),no,no,no,no,no,no,no,no
+www.spotify.com,Video Streaming,yes,no,no,no,yes (88 ms),no,no,no,no,no,no,no,no
+www.sunnxt.com,Video Streaming,,no,no,no,no,no,no,no,no,no,no,no,no
+www.youtube.com,Video Streaming,yes,no,no,no,yes (94 ms),no,no,no,no,no,no,no,no
+www.zee5.com,Video Streaming,yes,no,no,no,yes (83 ms),no,no,no,no,no,no,no,no

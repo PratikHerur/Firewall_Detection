@@ -1,0 +1,11 @@
+﻿probe,used_for,differs_between_runs,A Hostel · Ethernet,A Hostel · WiFi,C Hostel · Ethernet,C Hostel · Hotspot,C Hostel · WiFi,CC Lab · Ethernet,CC Lab · WiFi,CS Lab · Ethernet,CS Lab · WiFi,D Hostel · Ethernet,D Hostel · WiFi,Library · WiFi
+DNS 8.8.8.8:53,Outside DNS servers (direct),,OK (18 ms),OK (12 ms),OK (16 ms),OK (90 ms),OK (27 ms),OK (20 ms),OK (17 ms),OK (11 ms),OK (52 ms),OK (39 ms),OK (44 ms),OK (17 ms)
+DNS 1.1.1.1:53,Outside DNS servers (direct),,OK (13 ms),OK (13 ms),OK (11 ms),OK (73 ms),OK (27 ms),OK (17 ms),OK (15 ms),OK (13 ms),OK (50 ms),OK (12 ms),OK (36 ms),OK (13 ms)
+STUN stun.l.google.com:19302,Video and voice calls,yes,OK (39 ms),OK (12 ms),OK (10 ms),OK (66 ms),OK (14 ms),NO_REPLY,OK (17 ms),OK (36 ms),OK (11 ms),OK (12 ms),OK (38 ms),OK (20 ms)
+STUN stun.cloudflare.com:3478,Video and voice calls,yes,OK (41 ms),OK (14 ms),OK (10 ms),OK (69 ms),OK (23 ms),NO_REPLY,OK (69 ms),OK (36 ms),OK (15 ms),OK (21 ms),OK (46 ms),OK (16 ms)
+NTP time.google.com:123,Clock sync,yes,NO_REPLY,NO_REPLY,NO_REPLY,OK (118 ms),NO_REPLY,NO_REPLY,NO_REPLY,OK (83 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY
+NTP time.cloudflare.com:123,Clock sync,yes,NO_REPLY,NO_REPLY,NO_REPLY,OK (83 ms),NO_REPLY,NO_REPLY,NO_REPLY,OK (39 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY
+NTP pool.ntp.org:123,Clock sync,yes,NO_REPLY,NO_REPLY,NO_REPLY,OK (69 ms),NO_REPLY,NO_REPLY,NO_REPLY,OK (33 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY
+QUIC www.google.com:443,Fast web (HTTP/3),yes,NO_REPLY,NO_REPLY,NO_REPLY,OK (76 ms),NO_REPLY,NO_REPLY,NO_REPLY,OK (36 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY
+QUIC www.youtube.com:443,Fast web (HTTP/3),yes,NO_REPLY,NO_REPLY,NO_REPLY,OK (76 ms),NO_REPLY,NO_REPLY,NO_REPLY,OK (33 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY
+QUIC cloudflare-quic.com:443,Fast web (HTTP/3),yes,NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY,OK (34 ms),NO_REPLY,NO_REPLY,NO_REPLY,NO_REPLY

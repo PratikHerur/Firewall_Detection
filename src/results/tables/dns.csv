@@ -1,0 +1,199 @@
+﻿site,category,differs_between_runs,A Hostel · Ethernet,A Hostel · WiFi,C Hostel · Ethernet,C Hostel · Hotspot,C Hostel · WiFi,CC Lab · Ethernet,CC Lab · WiFi,CS Lab · Ethernet,CS Lab · WiFi,D Hostel · Ethernet,D Hostel · WiFi,Library · WiFi
+drive.google.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+mega.io,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+nextcloud.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+onedrive.live.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+photos.google.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+proton.me,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+tresorit.com,Cloud Storage _ File Sharing,yes,OK,OK,OK,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK
+wetransfer.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.amazon.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.box.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.dropbox.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.filemail.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.icloud.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.idrive.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.mediafire.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.microsoft.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.pcloud.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.sync.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.transfernow.net,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.zoho.com,Cloud Storage _ File Sharing,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+chat.google.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+discord.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+element.io,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+line.me,Communication _ Messaging,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+mattermost.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+meet.google.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+meet.jit.si,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+signal.org,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+slack.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+teams.microsoft.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+web.telegram.org,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+web.whatsapp.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+whereby.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.messenger.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.rocket.chat,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.viber.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.webex.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.wechat.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+zoom.us,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+zulip.com,Communication _ Messaging,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+bitbucket.org,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+central.sonatype.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+codeforces.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+codepen.io,Developer _ Code Hosting,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+developer.mozilla.org,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+github.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+gitlab.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+hub.docker.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+huggingface.co,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+leetcode.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+pypi.org,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+replit.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+sourceforge.net,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+stackoverflow.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.geeksforgeeks.org,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hackerrank.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.kaggle.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.npmjs.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.nuget.org,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.w3schools.com,Developer _ Code Hosting,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+blinkit.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.1mg.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ajio.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.amazon.in,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.apple.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.bigbasket.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.croma.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.decathlon.in,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.flipkart.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ikea.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.indiamart.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.meesho.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.myntra.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.nykaa.com,E-commerce _ Shopping,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.reliancedigital.in,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.samsung.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.shopclues.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.snapdeal.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.tataneu.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.zepto.com,E-commerce _ Shopping,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+archive.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+arxiv.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+ieeexplore.ieee.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+unacademy.com,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.academia.edu,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.coursera.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.edx.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.gutenberg.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.jstor.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.khanacademy.org,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.researchgate.net,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.skillshare.com,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ssrn.com,Educational,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.udemy.com,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.upgrad.com,Educational,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+battle.net,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+boardgamearena.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+liquipedia.net,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+poki.com,Gaming,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+store.steampowered.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.chess.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.crazygames.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ea.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.epicgames.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hltv.org,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ign.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.minecraft.net,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.nexusmods.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.nintendo.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.playstation.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.riotgames.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.roblox.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ubisoft.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.xbox.com,Gaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+apna.co,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+in.indeed.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+internshala.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+joinsuperset.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+my.greenhouse.io,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+unstop.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+wellfound.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.fiverr.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.flexjobs.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.foundit.in,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.glassdoor.co.in,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hirist.tech,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.jobscan.co,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.monster.com,Job Sites,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.naukri.com,Job Sites,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ncs.gov.in,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.shine.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.simplyhired.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.timesjobs.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.upwork.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ziprecruiter.com,Job Sites,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+economictimes.indiatimes.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+indianexpress.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+sports.ndtv.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+thewire.in,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+timesofindia.indiatimes.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.abplive.com,News Media,yes,BLOCKED,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.aljazeera.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.bbc.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.bloomberg.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.business-standard.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.cricbuzz.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.deccanherald.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.espncricinfo.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.filmfare.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.firstpost.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hindustantimes.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.indiatoday.in,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.livemint.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.moneycontrol.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.ndtv.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.news18.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.nytimes.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.pinkvilla.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.sportskeeda.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.thehindu.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+zeenews.india.com,News Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+bereal.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+medium.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+substack.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+telegram.org,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.clubhouse.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.facebook.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.instagram.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.linkedin.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.pinterest.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.quora.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.reddit.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.snapchat.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.threads.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.tiktok.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.tumblr.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.twitch.tv,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.whatsapp.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+x.com,Social Media,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+lionsgateplay.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+tv.apple.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+vimeo.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.aha.video,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.airtelxstream.in,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.crunchyroll.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.dailymotion.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hoichoi.tv,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.hotstar.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.jiosaavn.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.manoramamax.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.mxplayer.in,Video Streaming,yes,OK,OK,OK,OK,OK,OK,OK,OK,BLOCKED,OK,OK,OK
+www.netflix.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.primevideo.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.sonyliv.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.spotify.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.sunnxt.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.youtube.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+www.zee5.com,Video Streaming,,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
