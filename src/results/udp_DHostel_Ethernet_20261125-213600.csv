@@ -1,0 +1,11 @@
+run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,18.45,1,2 answer(s)
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,13.44,1,2 answer(s)
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,38.74,1,seen from outside as port 60660
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,41.23,1,seen from outside as port 60659
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,NTP,Clock sync,time.google.com,216.239.35.4,123,NO_REPLY,,3,no reply after 3 tries
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,NTP,Clock sync,time.cloudflare.com,162.159.200.123,123,NO_REPLY,,3,no reply after 3 tries
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,NTP,Clock sync,pool.ntp.org,51.79.168.220,123,NO_REPLY,,3,no reply after 3 tries
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,QUIC,Fast web (HTTP/3),www.google.com,142.251.157.119,443,NO_REPLY,,3,no reply after 3 tries
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.154.4,443,NO_REPLY,,3,no reply after 3 tries
+20261125-213600-DHostel-Ethernet,2026-11-25T16:06:07Z,D Hostel,Ethernet,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.27.14,443,NO_REPLY,,3,no reply after 3 tries
