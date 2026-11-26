@@ -39,6 +39,9 @@ A connection to a website goes through stages in order. Each stage depends on th
 
 [`main.py`](src/main.py) is the one script you run. It calls the four test modules in order for every site and writes everything to one results file. The other scripts are listed so you can see what each stage does and where its method comes from.
 
+### Flow control
+![Campus Firewall Probe Workflow](assets/workflow.png)
+
 | Script | What it does | Sources |
 |---|---|---|
 | [`main.py`](src/main.py) | Runs every test for every site, records where and when the run happened, writes the results CSV | Public IP lookup: [ipify](https://www.ipify.org/), [ifconfig.me](https://ifconfig.me/) |
