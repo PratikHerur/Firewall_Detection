@@ -18,8 +18,12 @@ Classifications:
                resolver could not be tested; public DNS was used instead.
                A local setup problem, not a network block.
 
-Works on Windows (reads the DNS servers from the registry), macOS and Linux
-(read from /etc/resolv.conf). On Linux with systemd-resolved, the "ISP" resolver
+Works on Windows, macOS and Linux (read from /etc/resolv.conf). On Windows the
+DNS servers come from the adapter that is actually connected (the one with a
+default route), asked from Windows through PowerShell. The registry, which
+dnspython reads by default, also keeps DNS servers of adapters that are no longer
+connected (for example campus DNS on a laptop now at home); querying those first
+made every lookup time out. If PowerShell gives nothing, the registry is used. On Linux with systemd-resolved, the "ISP" resolver
 is the local stub 127.0.0.53, which forwards to the network's DNS.
 
 The selected IP:
@@ -47,8 +51,10 @@ What main.py calls:
 run_dns_test(domain) does the actual work and returns the detailed dictionary.
 """
 
+import functools
 import ipaddress
 import platform
+import subprocess
 import time
 
 import dns.exception
@@ -86,13 +92,72 @@ def system_dns_fix_hint():
             "Run the tool on Windows, macOS or Linux to test the network's own DNS.")
 
 
+# Windows: DNS servers of the connected adapter only
+
+# IPv4 DNS servers of the adapters that have a default route (the connection in
+# use), best route first. Adapters that are unplugged, off, or virtual without a
+# gateway (such as Docker's) have no default route, so they are left out.
+_WINDOWS_ACTIVE_DNS_PS = (
+    "$routes = Get-NetRoute -DestinationPrefix '0.0.0.0/0' -PolicyStore ActiveStore "
+    "-ErrorAction SilentlyContinue | ForEach-Object { "
+    "$m = (Get-NetIPInterface -InterfaceIndex $_.InterfaceIndex -AddressFamily IPv4 "
+    "-ErrorAction SilentlyContinue).InterfaceMetric; "
+    "[pscustomobject]@{ Idx = $_.InterfaceIndex; Metric = $_.RouteMetric + $m } } | "
+    "Sort-Object Metric; "
+    "foreach ($r in $routes) { "
+    "(Get-DnsClientServerAddress -InterfaceIndex $r.Idx -AddressFamily IPv4 "
+    "-ErrorAction SilentlyContinue).ServerAddresses }"
+)
+
+
+def parse_server_list(text):
+    """IPv4 addresses from PowerShell output, one per line, in order, no repeats."""
+    servers = []
+    for line in text.splitlines():
+        line = line.strip()
+        try:
+            if isinstance(ipaddress.ip_address(line), ipaddress.IPv4Address) and line not in servers:
+                servers.append(line)
+        except ValueError:
+            continue
+    return servers
+
+
+@functools.lru_cache(maxsize=1)
+def windows_active_dns():
+    """
+    The DNS servers Windows is really using, or [] if they can't be found
+    (then the registry list from dnspython is used, as before). Asked once per run.
+    """
+    if platform.system() != "Windows":
+        return []
+    try:
+        out = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", _WINDOWS_ACTIVE_DNS_PS],
+            capture_output=True, text=True, timeout=20,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return parse_server_list(out.stdout)
+
+
+def system_resolver():
+    """A resolver set up like the network's own DNS (the "ISP" lookup)."""
+    resolver = dns.resolver.Resolver(configure=True)
+    active = windows_active_dns()
+    if active:
+        resolver.nameservers = active
+    return resolver
+
+
 def system_dns_status():
     """
     (True, servers) if the system DNS settings can be read,
     (False, hint) if not. main.py calls this once at the start of a run.
     """
     try:
-        servers = dns.resolver.Resolver(configure=True).nameservers
+        servers = system_resolver().nameservers
     except dns.resolver.NoResolverConfiguration:
         return False, system_dns_fix_hint()
     except Exception as exc:
@@ -134,9 +199,10 @@ def query_dns(domain, resolver_name, nameserver):
 
     try:
         # Only the ISP lookup needs the system DNS configuration.
-        resolver = dns.resolver.Resolver(configure=(nameserver is None))
-
-        if nameserver is not None:
+        if nameserver is None:
+            resolver = system_resolver()
+        else:
+            resolver = dns.resolver.Resolver(configure=False)
             resolver.nameservers = [nameserver]
 
         resolver.timeout = DNS_TIMEOUT

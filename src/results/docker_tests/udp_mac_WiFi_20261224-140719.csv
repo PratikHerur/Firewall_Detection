@@ -1,0 +1,11 @@
+run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,43.83,1,2 answer(s)
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,11.08,1,2 answer(s)
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,34.56,1,seen from outside as port 20849
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,11.65,1,seen from outside as port 6708
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,NTP,Clock sync,time.google.com,216.239.35.8,123,OK,46.53,1,stratum 1
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,10.92,1,stratum 3
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,NTP,Clock sync,pool.ntp.org,162.159.200.123,123,NO_REPLY,,3,no reply after 3 tries
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,QUIC,Fast web (HTTP/3),www.google.com,142.251.150.119,443,OK,24.76,1,supports QUIC v1
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.155.4,443,OK,25.38,1,supports QUIC v1
+20261224-140719-AHostel-WiFi,2026-12-24T08:37:26Z,A Hostel,WiFi,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.27.14,443,OK,18.59,1,supports QUIC v1

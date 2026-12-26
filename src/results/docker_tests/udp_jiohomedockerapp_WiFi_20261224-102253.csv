@@ -1,0 +1,11 @@
+run_id,timestamp_utc,location,medium,ssid,service,purpose,host,ip,port,result,reply_ms,attempts,detail
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,DNS,Outside DNS servers (direct),8.8.8.8,8.8.8.8,53,OK,106.9,1,2 answer(s)
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,DNS,Outside DNS servers (direct),1.1.1.1,1.1.1.1,53,OK,103.09,1,2 answer(s)
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,STUN,Video and voice calls,stun.l.google.com,74.125.250.129,19302,OK,18.1,1,seen from outside as port 56965
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,STUN,Video and voice calls,stun.cloudflare.com,162.159.207.0,3478,OK,88.84,1,seen from outside as port 56962
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,NTP,Clock sync,time.google.com,216.239.35.4,123,OK,75.11,1,stratum 1
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,NTP,Clock sync,time.cloudflare.com,162.159.200.1,123,OK,12.7,1,stratum 3
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,NTP,Clock sync,pool.ntp.org,162.159.200.1,123,OK,21.06,1,stratum 3
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,QUIC,Fast web (HTTP/3),www.google.com,142.251.154.119,443,OK,73.99,1,supports QUIC v1
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,QUIC,Fast web (HTTP/3),www.youtube.com,142.251.153.4,443,OK,72.35,1,supports QUIC v1
+20261224-102253-jiohomedockerapp-WiFi,2026-12-24T10:22:57Z,jio-home-docker-app,WiFi,,QUIC,Fast web (HTTP/3),cloudflare-quic.com,104.18.26.14,443,OK,13.85,2,supports QUIC v1

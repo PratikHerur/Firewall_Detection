@@ -1,0 +1,22 @@
+Requirements:
+1. Install Python 3 from python.org (tick "Add Python to PATH" during install).
+2. Open PowerShell and run:  pip install dnspython icmplib cryptography
+3. Unzip firewall_probe.zip, e.g. to Documents\firewall_probe
+
+AT C BLOCK, before each run:
+- Turn off any VPN or 1.1.1.1/WARP app
+- DNS must be automatic: Settings > Network > (WiFi or Ethernet) > DNS server assignment > Automatic (DHCP)
+- Log in to the campus portal if it asks
+- For the Ethernet run: plug in the cable and TURN WIFI OFF
+
+RUN (in PowerShell):
+cd Documents\firewall_probe
+python main.py --location "C Block" --medium WiFi
+(then for the second run, on Ethernet:)
+python main.py --location "C Block" --medium Ethernet
+
+Leave it running, keep the laptop plugged in and awake.
+If ping shows a PERMISSION error, close PowerShell, reopen it with "Run as administrator", and run again.
+
+WHEN DONE: send me both files from the "results" folder inside firewall_probe.
+It records the location, WiFi name, public IP and test results - nothing personal from your laptop.
