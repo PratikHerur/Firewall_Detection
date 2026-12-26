@@ -293,3 +293,63 @@ Results files contain your public IP, WiFi name, location and the time of the ru
 - A run describes one connection at one moment. It shows where a connection fails, not who is responsible.
 - Throttling and deeper content filtering can be invisible to these tests.
 - Only test networks and servers you're authorised to use.
+
+## Running with Docker (any OS)
+ 
+Docker packs Python, the libraries and these scripts into one image, so the tool runs the same way on
+Windows, macOS and Linux without installing Python. Install Docker Desktop (Windows/macOS) or Docker
+Engine (Linux), open it, and run these commands from the repo's main folder.
+ 
+Build the image once (and again after you change any code):
+ 
+    docker build -t netsurvey .
+ 
+Run it (Windows PowerShell or macOS Terminal):
+ 
+    docker run --rm -it -v "${PWD}/src/results:/survey/src/results" netsurvey --location "A Hostel" --medium WiFi
+ 
+On Linux, add `--network host` so the container uses the computer's own network directly:
+ 
+    docker run --rm -it --network host -v "${PWD}/src/results:/survey/src/results" netsurvey --location "A Hostel" --medium WiFi
+ 
+The browser test (`--app`) needs a bigger image with Chromium in it (over 1 GB). Build it once, and
+keep `--shm-size=1g` when running it, because Chromium needs more shared memory than Docker gives by
+default:
+ 
+    docker build -t netsurvey-app --build-arg WITH_BROWSER=1 .
+    docker run --rm -it --shm-size=1g -v "${PWD}/src/results:/survey/src/results" netsurvey-app --location "A Hostel" --medium WiFi --app
+ 
+The `-v` part links the container's results folder to `src/results` on your computer, so the results
+files appear there as usual. The tool prints paths like `/survey/src/results/...`: that is the same
+folder, seen from inside the container.
+ 
+### How Docker results compare with a normal run
+ 
+We checked this by running the tool in Docker and normally, at the same place, and comparing the two
+files with `compare_results.py`: on Windows (home Jio WiFi, with and without `--app`) and on macOS
+(home WiFi). The check runs are in `src/results/docker_checks/`.
+ 
+DNS, ping, HTTPS, blocking (including DNS-based blocks) and the results of every port matched. The
+differences that remained were sites changing their answer from minute to minute (mostly 403 bot
+checks), plus these small effects of Docker:
+ 
+- **Proxy labels on port 21.** Docker adds a small delay to every connection, so a few more nearby
+  sites get labelled `SUSPECT_PROXY` (a normal run says `OPEN_SILENT`, "can't tell"). For distant
+  servers both agree.
+- **Sites that never answer, in the browser test.** A normal run reports `FAILED_ERR_CONNECTION_TIMED_OUT`;
+  Docker reports `FAILED_ERR_CONNECTION_REFUSED`. The site fails either way. The port test is not
+  affected.
+- **Bot-check pages in the browser test.** On some 403 bot-check pages (mostly Cloudflare), Docker's
+  browser logs one extra failed request. Docker runs the Linux version of Chromium, which bot checks
+  treat a little differently.
+- **The WiFi name is not recorded,** because the container cannot see the WiFi adapter. Always give
+  `--medium`.
+- **File names use UTC time,** because the container has no time zone set.
+ 
+Why the differences: on Windows and macOS, Docker runs Linux in a small hidden virtual machine and
+opens each connection again from your computer on the container's behalf. On Linux with
+`--network host` there is no such relay, so results are the same as a normal run.
+ 
+For survey numbers that will be reported, a normal (non-Docker) run is still the reference. Docker is
+the easy way to install and run the tool and see what is blocked.
+ 
