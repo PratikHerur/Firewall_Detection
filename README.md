@@ -1,6 +1,6 @@
 # Campus Firewall Probe
 
-A command-line tool that tells you **what your current network connection can and can't reach, and at which stage a connection breaks.** It's built for students: run it where you are (a hostel room, a lab, the library) on the connection you use (WiFi or Ethernet), and it shows where your traffic is being stopped or changed.
+A command-line tool that tells you **what your current network connection can and can't reach, and at which stage a connection breaks.** It's built to help you run it from (a hostel room, a lab, the library) on the connection you use (WiFi or Ethernet), and it shows where your traffic is being stopped or changed.
 
 ## Why this exists
 
@@ -286,13 +286,13 @@ A Block hostel WiFi, compared with a home Jio WiFi baseline (one run each, Novem
 
 ## Privacy
 
-Results files contain your public IP, WiFi name, location and the time of the run. Keep them out of any public repository. If friends run the tool for you, tell them what it records.
+Results files contain your public IP, WiFi name, location and the time of the run. Keep them out of any public repository. 
 
 ## Limitations
 
 - A run describes one connection at one moment. It shows where a connection fails, not who is responsible.
 - Throttling and deeper content filtering can be invisible to these tests.
-- Only test networks and servers you're authorised to use.
+- Only tested networks and servers we're authorised to use.
 
 ## Running with Docker (any OS)
  
@@ -350,6 +350,5 @@ Why the differences: on Windows and macOS, Docker runs Linux in a small hidden v
 opens each connection again from your computer on the container's behalf. On Linux with
 `--network host` there is no such relay, so results are the same as a normal run.
  
-For survey numbers that will be reported, a normal (non-Docker) run is still the reference. Docker is
-the easy way to install and run the tool and see what is blocked.
+
  
